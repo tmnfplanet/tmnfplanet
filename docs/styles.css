@@ -616,6 +616,25 @@ code {
   border-radius: var(--radius-md);
 }
 
+/* AI Disclaimer Banner */
+.ai-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  margin-block: 0.5rem 2rem;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ai-disclaimer strong {
+  color: #fef3c7;
+}
+
 /* Status Banner */
 .status-note {
   font-size: 0.85rem;

@@ -2,6 +2,11 @@
 
 An AngelScript modding, overlay, and plugin platform for **TrackMania Nations Forever** (TMNF 2.11.26 & TMLoader 2.12.0, 32-bit x86, Direct3D 9).
 
+> [!IMPORTANT]
+> **AI Disclaimer:** This entire project (including the C++ runtime, AngelScript engine bindings, all included plugins, the TMX Replay Bridge extension, and the website) was made with AI. Please review the source code and use it at your own discretion.
+
+Website & Plugins Directory: https://tmnfplanet.github.io/tmnfplanet/
+
 ## Features
 
 - **`dinput8.dll` proxy loader**: Drop-in 32-bit proxy DLL that forwards all 6 exports (`DirectInput8Create`, `DllCanUnloadNow`, `DllGetClassObject`, `DllRegisterServer`, `DllUnregisterServer`, `GetdfDIJoystick`) to `SysWOW64\dinput8.dll`. Supports both Steam TMNF (`2.11.26`) and TMLoader (`2.12.0` / `2.12.0-compat`).
