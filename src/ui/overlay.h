@@ -70,7 +70,7 @@ private:
 
     bool InitImGui(void* d3dDevice, void* gameHwnd);
     void LoadFonts();
-    void ApplyOpenplanetTheme();
+    void ApplyTMNFPlanetTheme();
     void LoadHudLayout();
     void SaveHudLayout() const;
 

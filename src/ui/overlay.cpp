@@ -44,7 +44,7 @@ bool Overlay::InitImGui(void* d3dDevice, void* gameHwnd) {
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
     LoadFonts();
-    ApplyOpenplanetTheme();
+    ApplyTMNFPlanetTheme();
 
     if (!ImGui_ImplWin32_Init(static_cast<HWND>(gameHwnd))) {
         Logger::Instance().Error("Overlay", "ImGui_ImplWin32_Init failed.");
@@ -204,11 +204,11 @@ void Overlay::UpdateHudWidget(
             ImVec2 pMin(drawX, drawY);
             ImVec2 pMax(drawX + w.width, drawY + w.height);
             ImU32 fillCol = w.dragging
-                ? IM_COL32(236, 30, 116, 44)
-                : (hovered ? IM_COL32(64, 128, 240, 34) : IM_COL32(255, 255, 255, 14));
+                ? IM_COL32(0, 214, 143, 44)
+                : (hovered ? IM_COL32(56, 189, 248, 34) : IM_COL32(255, 255, 255, 14));
             ImU32 borderCol = w.dragging
-                ? IM_COL32(236, 30, 116, 255)
-                : (hovered ? IM_COL32(96, 178, 255, 245) : IM_COL32(235, 240, 248, 185));
+                ? IM_COL32(0, 214, 143, 255)
+                : (hovered ? IM_COL32(56, 189, 248, 245) : IM_COL32(235, 240, 248, 185));
             dl->AddRectFilled(pMin, pMax, fillCol, 8.0f);
             dl->AddRect(pMin, pMax, borderCol, 8.0f, 0, (w.dragging || hovered) ? 2.0f : 1.25f);
 
@@ -317,11 +317,11 @@ void Overlay::LoadFonts() {
     io.FontDefault = fontDefault_;
 }
 
-void Overlay::ApplyOpenplanetTheme() {
+void Overlay::ApplyTMNFPlanetTheme() {
     ImGui::StyleColorsDark();
     ImGuiStyle& style = ImGui::GetStyle();
 
-    // Modern TM2020 Openplanet geometry & spacing
+    // Clean dark overlay geometry & spacing
     style.WindowPadding     = ImVec2(12.0f, 10.0f);
     style.FramePadding      = ImVec2(8.0f, 5.0f);
     style.CellPadding       = ImVec2(8.0f, 5.0f);
@@ -345,7 +345,7 @@ void Overlay::ApplyOpenplanetTheme() {
     style.TabBorderSize     = 0.0f;
     style.WindowTitleAlign  = ImVec2(0.0f, 0.5f);
 
-    // TM2020 Openplanet dark charcoal + cobalt/indigo-blue + magenta-pink brand accents
+    // TMNFPlanet dark carbon + stadium emerald + turbo cyan accents
     ImVec4* c = style.Colors;
     c[ImGuiCol_Text]                  = ImVec4(0.94f, 0.96f, 0.99f, 1.00f);
     c[ImGuiCol_TextDisabled]          = ImVec4(0.54f, 0.58f, 0.65f, 1.00f);
@@ -402,7 +402,7 @@ void Overlay::ApplyOpenplanetTheme() {
     c[ImGuiCol_TableRowBgAlt]         = ImVec4(1.00f, 1.00f, 1.00f, 0.025f);
 
     c[ImGuiCol_TextSelectedBg]        = ImVec4(0.24f, 0.50f, 0.90f, 0.45f);
-    c[ImGuiCol_NavHighlight]          = ImVec4(0.92f, 0.14f, 0.46f, 0.90f);
+    c[ImGuiCol_NavHighlight]          = ImVec4(0.00f, 0.84f, 0.56f, 0.90f);
 }
 
 void Overlay::RenderFrame(void* d3dDevice, void* gameHwnd) {
@@ -423,7 +423,7 @@ void Overlay::RenderFrame(void* d3dDevice, void* gameHwnd) {
 
     ImGui::GetIO().MouseDrawCursor = overlayVisible_ || hudEditMode_;
 
-    // Render Openplanet menu bar, built-in tools, and plugin interfaces when overlay is open
+    // Render TMNFPlanet menu bar, built-in tools, and plugin interfaces when overlay is open
     if (overlayVisible_) {
         RenderTopMenuBar();
         PluginManager::Instance().RenderInterfaceAll();
@@ -483,26 +483,40 @@ void Overlay::Shutdown() {
     initialized_ = false;
 }
 
-static void DrawOpenplanetHeartIcon(ImDrawList* dl, ImVec2 center, float radius, ImU32 col) {
+static void DrawTMNFPlanetLogo(ImDrawList* dl, ImVec2 center, float radius) {
     if (!dl) return;
-    // Crisp vector Openplanet heart badge
+    // TMNFPlanet hexagonal stadium badge with boost double-chevron
     float r = radius;
-    ImVec2 leftC(center.x - r * 0.42f, center.y - r * 0.20f);
-    ImVec2 rightC(center.x + r * 0.42f, center.y - r * 0.20f);
-    float lobeR = r * 0.48f;
-    dl->AddCircleFilled(leftC, lobeR, col, 12);
-    dl->AddCircleFilled(rightC, lobeR, col, 12);
-    ImVec2 triA(center.x - r * 0.88f, center.y - r * 0.05f);
-    ImVec2 triB(center.x + r * 0.88f, center.y - r * 0.05f);
-    ImVec2 triC(center.x, center.y + r * 0.88f);
-    dl->AddTriangleFilled(triA, triB, triC, col);
-    // Subtle pulse line inside the heart
-    ImU32 pulseCol = IM_COL32(255, 255, 255, 230);
-    dl->AddLine(ImVec2(center.x - r * 0.45f, center.y + r * 0.02f), ImVec2(center.x - r * 0.16f, center.y + r * 0.02f), pulseCol, 1.3f);
-    dl->AddLine(ImVec2(center.x - r * 0.16f, center.y + r * 0.02f), ImVec2(center.x - r * 0.02f, center.y - r * 0.28f), pulseCol, 1.3f);
-    dl->AddLine(ImVec2(center.x - r * 0.02f, center.y - r * 0.28f), ImVec2(center.x + r * 0.14f, center.y + r * 0.24f), pulseCol, 1.3f);
-    dl->AddLine(ImVec2(center.x + r * 0.14f, center.y + r * 0.24f), ImVec2(center.x + r * 0.28f, center.y + r * 0.02f), pulseCol, 1.3f);
-    dl->AddLine(ImVec2(center.x + r * 0.28f, center.y + r * 0.02f), ImVec2(center.x + r * 0.48f, center.y + r * 0.02f), pulseCol, 1.3f);
+    float dx = r * 0.866f;
+    float dy = r * 0.50f;
+    ImVec2 hex[6] = {
+        ImVec2(center.x,      center.y - r),
+        ImVec2(center.x + dx, center.y - dy),
+        ImVec2(center.x + dx, center.y + dy),
+        ImVec2(center.x,      center.y + r),
+        ImVec2(center.x - dx, center.y + dy),
+        ImVec2(center.x - dx, center.y - dy),
+    };
+    dl->AddConvexPolyFilled(hex, 6, IM_COL32(10, 18, 26, 245));
+    dl->AddPolyline(hex, 6, IM_COL32(0, 224, 152, 255), ImDrawFlags_Closed, 1.4f);
+
+    // First chevron (stadium emerald)
+    ImU32 emerald = IM_COL32(0, 229, 155, 255);
+    ImVec2 c1[3] = {
+        ImVec2(center.x - r * 0.40f, center.y - r * 0.38f),
+        ImVec2(center.x - r * 0.02f, center.y),
+        ImVec2(center.x - r * 0.40f, center.y + r * 0.38f),
+    };
+    dl->AddPolyline(c1, 3, emerald, 0, 1.6f);
+
+    // Second chevron (crisp ice-white)
+    ImU32 bright = IM_COL32(230, 255, 247, 255);
+    ImVec2 c2[3] = {
+        ImVec2(center.x + r * 0.04f, center.y - r * 0.38f),
+        ImVec2(center.x + r * 0.42f, center.y),
+        ImVec2(center.x + r * 0.04f, center.y + r * 0.38f),
+    };
+    dl->AddPolyline(c2, 3, bright, 0, 1.6f);
 }
 
 void Overlay::RenderTopMenuBar() {
@@ -520,11 +534,11 @@ void Overlay::RenderTopMenuBar() {
         ImVec2 ws = ImGui::GetWindowSize();
         barDl->AddLine(ImVec2(wp.x, wp.y + ws.y - 1.0f), ImVec2(wp.x + ws.x, wp.y + ws.y - 1.0f), IM_COL32(255, 255, 255, 24), 1.0f);
 
-        // Openplanet magenta-pink heart icon on the far left
+        // TMNFPlanet stadium hex-chevron badge on the far left
         ImVec2 iconPos = ImGui::GetCursorScreenPos();
         float barH = ImGui::GetFrameHeight();
-        DrawOpenplanetHeartIcon(barDl, ImVec2(iconPos.x + 8.0f, iconPos.y + barH * 0.5f), 6.5f, IM_COL32(236, 30, 116, 255));
-        ImGui::Dummy(ImVec2(16.0f, 0.0f));
+        DrawTMNFPlanetLogo(barDl, ImVec2(iconPos.x + 8.0f, iconPos.y + barH * 0.5f), 7.5f);
+        ImGui::Dummy(ImVec2(17.0f, 0.0f));
     }
 
     if (ImGui::BeginMenu("TMNFPlanet")) {
@@ -575,9 +589,9 @@ void Overlay::RenderTopMenuBar() {
 
     ImGui::Spacing();
     if (hudEditMode_) {
-        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.92f, 0.14f, 0.46f, 0.92f));
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.98f, 0.22f, 0.54f, 1.00f));
-        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.82f, 0.10f, 0.40f, 1.00f));
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.04f, 0.62f, 0.44f, 0.94f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.07f, 0.72f, 0.52f, 1.00f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.03f, 0.52f, 0.36f, 1.00f));
         if (ImGui::SmallButton("Done Editing HUD (F4)")) {
             hudEditMode_ = false;
         }
@@ -592,7 +606,7 @@ void Overlay::RenderTopMenuBar() {
         ImGui::PopStyleColor(3);
     }
 
-    // Right-aligned TM2020 Openplanet style clock + FPS + shortcut hints
+    // Right-aligned clock + FPS + shortcut hints
     std::time_t nowT = std::time(nullptr);
     std::tm localTm{};
     localtime_s(&localTm, &nowT);
@@ -633,10 +647,10 @@ void Overlay::RenderHudEditBanner() {
         ImGuiWindowFlags_NoSavedSettings |
         ImGuiWindowFlags_NoFocusOnAppearing;
 
-    ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.92f, 0.14f, 0.46f, 0.80f));
+    ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.00f, 0.84f, 0.56f, 0.80f));
     if (ImGui::Begin("##hud_edit_banner", nullptr, flags)) {
         if (fontBold_) ImGui::PushFont(fontBold_);
-        ImGui::TextColored(ImVec4(0.96f, 0.24f, 0.54f, 1.0f), "HUD LOCATOR MODE");
+        ImGui::TextColored(ImVec4(0.06f, 0.90f, 0.61f, 1.0f), "HUD LOCATOR MODE");
         if (fontBold_) ImGui::PopFont();
         ImGui::SameLine();
         ImGui::TextColored(ImVec4(0.76f, 0.80f, 0.86f, 1.0f), "Drag any widget (hold Shift to snap 8px)");
@@ -645,8 +659,8 @@ void Overlay::RenderHudEditBanner() {
             ResetAllHudPositions();
         }
         ImGui::SameLine();
-        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.92f, 0.14f, 0.46f, 0.90f));
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.98f, 0.22f, 0.54f, 1.00f));
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.04f, 0.62f, 0.44f, 0.94f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.07f, 0.72f, 0.52f, 1.00f));
         if (ImGui::SmallButton("Done (F4)")) {
             hudEditMode_ = false;
         }
@@ -942,7 +956,7 @@ void Overlay::RenderAboutWindow() {
     }
 
     if (fontBold_) ImGui::PushFont(fontBold_);
-    ImGui::TextColored(ImVec4(0.96f, 0.24f, 0.54f, 1.0f), "TMNFPlanet v%s", TMNFPLANET_VERSION);
+    ImGui::TextColored(ImVec4(0.06f, 0.90f, 0.61f, 1.0f), "TMNFPlanet v%s", TMNFPLANET_VERSION);
     if (fontBold_) ImGui::PopFont();
     ImGui::Separator();
     ImGui::TextWrapped(

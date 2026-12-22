@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tmnfGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E59B"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C28"/>
+      <stop offset="100%" stop-color="#080D14"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexagonal Stadium Badge -->
+  <path d="M32 4 L56 17.5 L56 46.5 L32 60 L8 46.5 L8 17.5 Z" fill="url(#bgGrad)" stroke="url(#tmnfGrad)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner Orbital Accent Arc -->
+  <path d="M16 42.5 C24 47.5 40 47.5 48 42.5" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- TMNF Stadium Boost Double Chevron -->
+  <path d="M21 21 L32 32 L21 43" stroke="#00E59B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 21 L45 32 L34 43" stroke="#E6FFF7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
