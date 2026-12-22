@@ -1,5 +1,5 @@
 // TMNFPlanet AngelScript Predefined API Stubs (as.predefined)
-// Auto-generated from TMNFPlanet v0.1.0 C++ bindings.
+// Auto-generated from TMNFPlanet v0.1.1 C++ bindings.
 // Place this file in your plugin workspace root for VS Code AngelScript autocomplete.
 
 class vec2 {

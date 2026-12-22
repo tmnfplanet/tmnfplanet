@@ -1,232 +1,218 @@
 {
-  "version": "0.1.0",
-  "generatedAt": "2026-12-22T12:16:33Z",
-  "allPluginsZip": "downloads/TMNFPlanet-AllPlugins.zip",
-  "allPluginsBytes": 67843,
-  "plugins": [
-    {
-      "id": "AirtimeCounter",
-      "name": "Airtime & Wheel Contact",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Tracks live airtime, last jump duration, total run airtime, and displays a real-time 4-wheel contact and slip indicator.",
-      "files": [
-        "info.toml",
-        "main.as"
-      ],
-      "zipUrl": "downloads/plugins/AirtimeCounter.zip",
-      "zipBytes": 3258,
-      "sourceBytes": 9634
-    },
-    {
-      "id": "CheckpointCounter",
-      "name": "Checkpoint Counter",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "HUD displaying current checkpoint progress during a race.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/CheckpointCounter.zip",
-      "zipBytes": 2493,
-      "sourceBytes": 6643
-    },
-    {
-      "id": "Dashboard",
-      "name": "Dashboard",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "All-in-one driving Dashboard with live input display (gas, brake, steering) and integrated Speedometer (speed, gear, RPM, turbo).",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/Dashboard.zip",
-      "zipBytes": 4231,
-      "sourceBytes": 14754
-    },
-    {
-      "id": "GhostsPlusPlus",
-      "name": "Ghosts++",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "Replays",
-      "version": "0.2.0",
-      "description": "TM2020-style ghost scrubber with stutterless pause, slow-mo/fast-forward, timeline scrubbing, camera switching, synced multi-ghost playback, and local replay loading.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/GhostsPlusPlus.zip",
-      "zipBytes": 6680,
-      "sourceBytes": 24849
-    },
-    {
-      "id": "GrindingStats",
-      "name": "Grinding Stats",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Tracks session and all-time per-map grinding statistics (time played, resets, finishes, respawns) saved across sessions.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/GrindingStats.zip",
-      "zipBytes": 3054,
-      "sourceBytes": 10187
-    },
-    {
-      "id": "Leaderboard",
-      "name": "Leaderboard",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "Records",
-      "version": "1.0.0",
-      "description": "Shows the tmnf.exchange leaderboard for the current map and lets you toggle ghosts to play against or watch replays.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/Leaderboard.zip",
-      "zipBytes": 12826,
-      "sourceBytes": 56580
-    },
-    {
-      "id": "ManiaExchange",
-      "name": "ManiaExchange (TMX)",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "Maps",
-      "version": "0.1.0",
-      "description": "Browse, search, and download TrackMania Nations Forever tracks directly from tmnf.exchange into your local Challenges folder.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/ManiaExchange.zip",
-      "zipBytes": 2959,
-      "sourceBytes": 9570
-    },
-    {
-      "id": "MapInfo",
-      "name": "Map Info",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Displays current map details, checkpoints, laps, PB vs Author gap, and live tmnf.exchange metadata (difficulty, awards, WR).",
-      "files": [
-        "info.toml",
-        "main.as"
-      ],
-      "zipUrl": "downloads/plugins/MapInfo.zip",
-      "zipBytes": 4507,
-      "sourceBytes": 16298
-    },
-    {
-      "id": "NoRespawnTimer",
-      "name": "No-Respawn Timer",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Calculates and displays your hypothetical run time without checkpoint respawns, time lost, and hypothetical medal on finish.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/NoRespawnTimer.zip",
-      "zipBytes": 3005,
-      "sourceBytes": 9080
-    },
-    {
-      "id": "PBHistory",
-      "name": "PB History & Session Tracker",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "Stats",
-      "version": "0.1.0",
-      "description": "Logs every Personal Best improvement across maps with timestamps, deltas, medals, searchable F3 history, and a compact session summary HUD.",
-      "files": [
-        "info.toml",
-        "main.as"
-      ],
-      "zipUrl": "downloads/plugins/PBHistory.zip",
-      "zipBytes": 4169,
-      "sourceBytes": 13716
-    },
-    {
-      "id": "RandomMapPicker",
-      "name": "MX Random Map Picker",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "Maps",
-      "version": "0.1.0",
-      "description": "Pick and download random TMNF Exchange maps with built-in Random Map Challenge (RMC) and Random Map Survival (RMS) timers and medal tracking.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/RandomMapPicker.zip",
-      "zipBytes": 6391,
-      "sourceBytes": 24409
-    },
-    {
-      "id": "SpeedslideHUD",
-      "name": "Speedslide & Slip Telemetry",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Displays real-time slip angle, lateral speed, sliding state, and an optimal Stadium speedslide overlap gauge.",
-      "files": [
-        "info.toml",
-        "main.as"
-      ],
-      "zipUrl": "downloads/plugins/SpeedslideHUD.zip",
-      "zipBytes": 3324,
-      "sourceBytes": 8858
-    },
-    {
-      "id": "SpeedSplits",
-      "name": "Speed Splits",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Displays checkpoint speed differences (+/- km/h) compared against your PB or best checkpoint speeds.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/SpeedSplits.zip",
-      "zipBytes": 4115,
-      "sourceBytes": 13816
-    },
-    {
-      "id": "UltimateMedalsExtended",
-      "name": "Ultimate Medals Extended",
-      "author": "TMNFPlanet",
-      "official": true,
-      "category": "HUD",
-      "version": "0.1.0",
-      "description": "Extensible medals HUD showing Author, Gold, Silver, Bronze, PB, Session Best, Previous Run, Auto medals, and custom/plugin-registered medals with deltas.",
-      "files": [
-        "info.toml",
-        "Main.as"
-      ],
-      "zipUrl": "downloads/plugins/UltimateMedalsExtended.zip",
-      "zipBytes": 6053,
-      "sourceBytes": 22577
-    }
-  ]
+    "version":  "0.1.1",
+    "generatedAt":  "2026-12-22T17:29:52Z",
+    "allPluginsZip":  "downloads/TMNFPlanet-AllPlugins.zip",
+    "allPluginsBytes":  70820,
+    "plugins":  [
+                    {
+                        "id":  "AirtimeCounter",
+                        "name":  "Airtime \u0026 Wheel Contact",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Tracks live airtime, last jump duration, total run airtime, and displays a real-time 4-wheel contact and slip indicator.",
+                        "files":  [
+                                      "info.toml",
+                                      "main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/AirtimeCounter.zip",
+                        "zipBytes":  3252,
+                        "sourceBytes":  9634
+                    },
+                    {
+                        "id":  "CheckpointCounter",
+                        "name":  "Checkpoint Counter",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "HUD displaying current checkpoint progress during a race.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/CheckpointCounter.zip",
+                        "zipBytes":  2473,
+                        "sourceBytes":  6643
+                    },
+                    {
+                        "id":  "Dashboard",
+                        "name":  "Dashboard",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "All-in-one driving Dashboard with live input display (gas, brake, steering) and integrated Speedometer (speed, gear, RPM, turbo).",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/Dashboard.zip",
+                        "zipBytes":  4216,
+                        "sourceBytes":  14754
+                    },
+                    {
+                        "id":  "GhostsPlusPlus",
+                        "name":  "Ghosts++",
+                        "author":  "TMNFPlanet",
+                        "category":  "Replays",
+                        "version":  "0.2.0",
+                        "description":  "TM2020-style ghost scrubber with stutterless pause, slow-mo/fast-forward, timeline scrubbing, camera switching, synced multi-ghost playback, and local replay loading.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/GhostsPlusPlus.zip",
+                        "zipBytes":  6656,
+                        "sourceBytes":  24849
+                    },
+                    {
+                        "id":  "GrindingStats",
+                        "name":  "Grinding Stats",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Tracks session and all-time per-map grinding statistics (time played, resets, finishes, respawns) saved across sessions.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/GrindingStats.zip",
+                        "zipBytes":  3037,
+                        "sourceBytes":  10187
+                    },
+                    {
+                        "id":  "Leaderboard",
+                        "name":  "Leaderboard",
+                        "author":  "TMNFPlanet",
+                        "category":  "Records",
+                        "version":  "1.0.1",
+                        "description":  "Shows the tmnf.exchange leaderboard for the current map and lets you toggle ghosts to play against or watch replays.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/Leaderboard.zip",
+                        "zipBytes":  16106,
+                        "sourceBytes":  74154
+                    },
+                    {
+                        "id":  "ManiaExchange",
+                        "name":  "ManiaExchange (TMX)",
+                        "author":  "TMNFPlanet",
+                        "category":  "Maps",
+                        "version":  "0.1.0",
+                        "description":  "Browse, search, and download TrackMania Nations Forever tracks directly from tmnf.exchange into your local Challenges folder.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/ManiaExchange.zip",
+                        "zipBytes":  2946,
+                        "sourceBytes":  9570
+                    },
+                    {
+                        "id":  "MapInfo",
+                        "name":  "Map Info",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Displays current map details, checkpoints, laps, PB vs Author gap, and live tmnf.exchange metadata (difficulty, awards, WR).",
+                        "files":  [
+                                      "info.toml",
+                                      "main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/MapInfo.zip",
+                        "zipBytes":  4486,
+                        "sourceBytes":  16298
+                    },
+                    {
+                        "id":  "NoRespawnTimer",
+                        "name":  "No-Respawn Timer",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Calculates and displays your hypothetical run time without checkpoint respawns, time lost, and hypothetical medal on finish.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/NoRespawnTimer.zip",
+                        "zipBytes":  2998,
+                        "sourceBytes":  9080
+                    },
+                    {
+                        "id":  "PBHistory",
+                        "name":  "PB History \u0026 Session Tracker",
+                        "author":  "TMNFPlanet",
+                        "category":  "Stats",
+                        "version":  "0.1.1",
+                        "description":  "Logs every Personal Best improvement across maps with timestamps, deltas, medals, searchable F3 history, and a compact session summary HUD.",
+                        "files":  [
+                                      "info.toml",
+                                      "main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/PBHistory.zip",
+                        "zipBytes":  4140,
+                        "sourceBytes":  13655
+                    },
+                    {
+                        "id":  "RandomMapPicker",
+                        "name":  "MX Random Map Picker",
+                        "author":  "TMNFPlanet",
+                        "category":  "Maps",
+                        "version":  "0.1.0",
+                        "description":  "Pick and download random TMNF Exchange maps with built-in Random Map Challenge (RMC) and Random Map Survival (RMS) timers and medal tracking.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/RandomMapPicker.zip",
+                        "zipBytes":  6362,
+                        "sourceBytes":  24409
+                    },
+                    {
+                        "id":  "SpeedslideHUD",
+                        "name":  "Speedslide \u0026 Slip Telemetry",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Displays real-time slip angle, lateral speed, sliding state, and an optimal Stadium speedslide overlap gauge.",
+                        "files":  [
+                                      "info.toml",
+                                      "main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/SpeedslideHUD.zip",
+                        "zipBytes":  3284,
+                        "sourceBytes":  8858
+                    },
+                    {
+                        "id":  "SpeedSplits",
+                        "name":  "Speed Splits",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Displays checkpoint speed differences (+/- km/h) compared against your PB or best checkpoint speeds.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/SpeedSplits.zip",
+                        "zipBytes":  4089,
+                        "sourceBytes":  13816
+                    },
+                    {
+                        "id":  "UltimateMedalsExtended",
+                        "name":  "Ultimate Medals Extended",
+                        "author":  "TMNFPlanet",
+                        "category":  "HUD",
+                        "version":  "0.1.0",
+                        "description":  "Extensible medals HUD showing Author, Gold, Silver, Bronze, PB, Session Best, Previous Run, Auto medals, and custom/plugin-registered medals with deltas.",
+                        "files":  [
+                                      "info.toml",
+                                      "Main.as"
+                                  ],
+                        "zipUrl":  "downloads/plugins/UltimateMedalsExtended.zip",
+                        "zipBytes":  5997,
+                        "sourceBytes":  22577
+                    }
+                ]
 }

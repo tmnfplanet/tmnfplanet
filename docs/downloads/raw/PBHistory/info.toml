@@ -2,5 +2,5 @@
 name = "PB History & Session Tracker"
 author = "TMNFPlanet"
 category = "Stats"
-version = "0.1.0"
+version = "0.1.1"
 description = "Logs every Personal Best improvement across maps with timestamps, deltas, medals, searchable F3 history, and a compact session summary HUD."

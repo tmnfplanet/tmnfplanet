@@ -16,11 +16,15 @@ bool g_autoUploadPb = false;
 int g_hudRows = 5;
 float g_bgOpacity = 0.84f;
 int g_listTab = 0; // 0 = Top 100, 1 = Around Me
+string g_tmxUsername = "";
+bool g_tmxUsernameManual = false;
+string g_lastBridgeUser = "";
 
 class LeaderboardEntry {
     int replayId;
     int position; // 1-based rank on TMX
     string player;
+    string playerNorm;
     int timeMs;
     string cacheFilename;
     string expectedPath;
@@ -87,9 +91,43 @@ int g_lastBridgeSeq = 0;
 float g_postUploadRefreshTimer = 0.0f;
 int g_prevPbForUpload = 0;
 bool g_sawRunningForUpload = false;
-float g_pendingAutoUploadTimer = 0.0f;
-int g_pendingAutoUploadPbMs = 0;
+bool g_finishAwaitPb = false;
+float g_finishAwaitTimer = 0.0f;
+int g_finishRaceTimeMs = 0;
+bool g_pendingUploadActive = false;
+int g_pendingUploadTrackId = 0;
+string g_pendingUploadUid = "";
+string g_pendingUploadMapName = "";
+int g_pendingUploadPbMs = 0;
+float g_pendingUploadElapsed = 0.0f;
+bool g_pendingUploadLeftFinish = false;
+float g_pendingUploadPostLeaveTimer = 0.0f;
+float g_pendingUploadRetryTimer = 0.0f;
 int g_lastUploadedPbMs = 0;
+
+// One-shot TMX profile resolver when Replay Bridge reports fallback "TMX User #<id>"
+int g_tmxUserResolveReq = 0;
+float g_tmxUserResolveAge = 0.0f;
+string g_lastResolvedTmxUid = "";
+
+// Post-upload self-entry detection (learns exact TMX username when a newly uploaded PB appears)
+bool g_uploadDetectPending = false;
+int g_uploadDetectTrackId = 0;
+int g_uploadDetectPbMs = 0;
+array<int> g_uploadPreReplayIds;
+
+// Cached index of the player's own entry in g_entries
+int g_cachedSelfIdx = -1;
+uint g_cachedSelfEntriesLen = 0;
+string g_cachedSelfGameNorm = "";
+string g_cachedSelfTmxNorm = "";
+
+void InvalidateSelfCache() {
+    g_cachedSelfIdx = -1;
+    g_cachedSelfEntriesLen = 0;
+    g_cachedSelfGameNorm = "";
+    g_cachedSelfTmxNorm = "";
+}
 
 string GetLocalPlayerDisplayName() {
     string myName = Text::StripFormatCodes(Game::GetPlayerName());
@@ -104,6 +142,112 @@ string TrimCR(const string &in s) {
     return s;
 }
 
+string TrimSpaces(const string &in s) {
+    uint len = s.length();
+    uint start = 0;
+    while (start < len) {
+        uint8 c = s[start];
+        if (c == 32 || c == 9 || c == 10 || c == 13) start++;
+        else break;
+    }
+    uint end = len;
+    while (end > start) {
+        uint8 c = s[end - 1];
+        if (c == 32 || c == 9 || c == 10 || c == 13) end--;
+        else break;
+    }
+    if (start == 0 && end == len) return s;
+    return s.substr(start, int(end - start));
+}
+
+string ToLowerAscii(const string &in s) {
+    string outStr = "";
+    for (uint i = 0; i < s.length(); i++) {
+        uint8 c = s[i];
+        if (c >= 65 && c <= 90) c += 32;
+        outStr.resize(outStr.length() + 1);
+        outStr[outStr.length() - 1] = c;
+    }
+    return outStr;
+}
+
+string NormalizeName(const string &in s) {
+    return ToLowerAscii(TrimSpaces(Text::StripFormatCodes(s)));
+}
+
+bool IsPlaceholderTmxName(const string &in s) {
+    string low = NormalizeName(s);
+    if (low == "") return true;
+    if (low == "profile" || low == "my profile" || low == "account" ||
+        low == "settings" || low == "sign in" || low == "login" ||
+        low == "frontpage") return true;
+    if (low.length() >= 10 && low.substr(0, 10) == "tmx user #") return true;
+    return false;
+}
+
+string ExtractFallbackTmxUid(const string &in raw) {
+    string low = ToLowerAscii(TrimSpaces(raw));
+    if (low.length() <= 10 || low.substr(0, 10) != "tmx user #") return "";
+    string uid = TrimSpaces(low.substr(10));
+    if (uid == "") return "";
+    for (uint i = 0; i < uid.length(); i++) {
+        uint8 c = uid[i];
+        if (c < 48 || c > 57) return "";
+    }
+    return uid;
+}
+
+string GetActiveTmxUsername() {
+    string saved = TrimSpaces(g_tmxUsername);
+    if (saved != "" && !IsPlaceholderTmxName(saved)) {
+        return saved;
+    }
+    string bu = TrimSpaces(Net::BridgeGetTmxUser());
+    if (bu != "" && !IsPlaceholderTmxName(bu)) {
+        return bu;
+    }
+    return "";
+}
+
+int FindSelfEntryIndex() {
+    string gameNorm = NormalizeName(Game::GetPlayerName());
+    string tmxNorm = NormalizeName(GetActiveTmxUsername());
+    uint curLen = g_entries.length();
+
+    if (curLen == g_cachedSelfEntriesLen &&
+        gameNorm == g_cachedSelfGameNorm &&
+        tmxNorm == g_cachedSelfTmxNorm) {
+        return g_cachedSelfIdx;
+    }
+
+    g_cachedSelfEntriesLen = curLen;
+    g_cachedSelfGameNorm = gameNorm;
+    g_cachedSelfTmxNorm = tmxNorm;
+    g_cachedSelfIdx = -1;
+
+    if (curLen == 0) return -1;
+
+    if (tmxNorm != "") {
+        for (uint i = 0; i < curLen; i++) {
+            if (g_entries[i].playerNorm == tmxNorm) {
+                g_cachedSelfIdx = int(i);
+                return g_cachedSelfIdx;
+            }
+        }
+        return -1;
+    }
+
+    if (gameNorm != "") {
+        for (uint i = 0; i < curLen; i++) {
+            if (g_entries[i].playerNorm == gameNorm) {
+                g_cachedSelfIdx = int(i);
+                return g_cachedSelfIdx;
+            }
+        }
+    }
+    return -1;
+}
+
 void SaveSettings() {
     string t = "";
     t += "show_hud=" + (g_showHud ? 1 : 0) + "\n";
@@ -114,6 +258,8 @@ void SaveSettings() {
     t += "auto_upload_pb=" + (g_autoUploadPb ? 1 : 0) + "\n";
     t += "hud_rows=" + g_hudRows + "\n";
     t += "opacity=" + g_bgOpacity + "\n";
+    t += "tmx_username=" + TrimSpaces(g_tmxUsername) + "\n";
+    t += "tmx_username_manual=" + (g_tmxUsernameManual ? 1 : 0) + "\n";
     IO::WriteText(SETTINGS_PATH, t);
 }
 
@@ -139,8 +285,16 @@ void LoadSettings() {
         } else if (k == "opacity") {
             float op = float(parseFloat(v));
             if (op >= 0.2f && op <= 1.0f) g_bgOpacity = op;
+        } else if (k == "tmx_username") {
+            string cleaned = TrimSpaces(v);
+            if (!IsPlaceholderTmxName(cleaned)) {
+                g_tmxUsername = cleaned;
+            }
+        } else if (k == "tmx_username_manual") {
+            g_tmxUsernameManual = (parseInt(v) != 0);
         }
     }
+    InvalidateSelfCache();
 }
 
 string SavedGhostsPathForCurrentMap() {
@@ -301,6 +455,7 @@ void FetchReplaysForTrack(int trackId, const string &in title) {
     g_trackId = trackId;
     g_trackTitle = title;
     g_entries.resize(0);
+    InvalidateSelfCache();
     g_hasMoreReplays = true;
     g_pagesLoaded = 0;
     g_lastReplayId = 0;
@@ -337,6 +492,9 @@ void StartNameFallbackSearch() {
 void StartMapLookup() {
     CancelPendingRequests();
     g_entries.resize(0);
+    InvalidateSelfCache();
+    g_uploadDetectPending = false;
+    g_uploadPreReplayIds.resize(0);
     g_hasMoreReplays = false;
     g_pagesLoaded = 0;
     g_lastReplayId = 0;
@@ -427,6 +585,7 @@ class PlayerStanding {
     bool valid = false;
     bool searching = false;
     int rank = 0;          // 1-based actual position
+    int displayTimeMs = 0; // PB time to display on self row
     int aboveIdx = -1;     // index in g_entries of player 1 place above you
     int belowIdx = -1;     // index in g_entries of player 1 place below you
     int aboveRank = 0;
@@ -440,14 +599,14 @@ PlayerStanding ComputeStanding(int pbMs) {
     int n = int(g_entries.length());
     if (pbMs <= 0 || n == 0) return st;
 
-    // If PB is slower than the slowest record loaded so far and TMX has more pages,
-    // we are still scanning down to find the exact rank.
-    if (g_hasMoreReplays && pbMs > g_lastEntryTimeMs) {
+    int selfIdx = FindSelfEntryIndex();
+
+    // If PB is slower than the slowest record loaded so far (or tied at the page edge
+    // before finding our own entry) and TMX has more pages, keep scanning.
+    if (g_hasMoreReplays && (pbMs > g_lastEntryTimeMs || (pbMs == g_lastEntryTimeMs && selfIdx < 0))) {
         st.searching = true;
         return st;
     }
-
-    string myName = Text::StripFormatCodes(Game::GetPlayerName());
 
     // Binary search for first entry with timeMs >= pbMs
     int lo = 0;
@@ -462,40 +621,67 @@ PlayerStanding ComputeStanding(int pbMs) {
     }
 
     st.valid = true;
-    if (lo < n) {
-        // Check if one of the entries tied at pbMs belongs to the player
-        int exactSelf = -1;
-        for (int k = lo; k < n && g_entries[uint(k)].timeMs == pbMs; k++) {
-            if (myName != "" && g_entries[uint(k)].player == myName) {
-                exactSelf = k;
-                break;
-            }
-        }
+    st.displayTimeMs = pbMs;
 
-        if (exactSelf >= 0) {
+    if (selfIdx >= 0) {
+        int selfTimeMs = g_entries[uint(selfIdx)].timeMs;
+        if (selfTimeMs <= pbMs) {
+            // Player's PB is already on TMX (exact match, or TMX already holds a faster PB)
             st.matchedExisting = true;
-            st.matchedIdx = exactSelf;
-            st.rank = g_entries[uint(exactSelf)].position;
-            if (exactSelf > 0) {
-                st.aboveIdx = exactSelf - 1;
+            st.matchedIdx = selfIdx;
+            st.rank = g_entries[uint(selfIdx)].position;
+            st.displayTimeMs = selfTimeMs;
+            if (selfIdx > 0) {
+                st.aboveIdx = selfIdx - 1;
                 st.aboveRank = g_entries[uint(st.aboveIdx)].position;
             }
-            if (exactSelf + 1 < n) {
-                st.belowIdx = exactSelf + 1;
+            if (selfIdx + 1 < n) {
+                st.belowIdx = selfIdx + 1;
                 st.belowRank = g_entries[uint(st.belowIdx)].position;
             }
-        } else {
-            // Player's local PB is not yet uploaded on TMX:
-            // inserting the player at index `lo` puts them at rank `g_entries[lo].position`,
-            // with `lo - 1` directly above and `lo` directly below (at rank + 1).
-            st.rank = g_entries[uint(lo)].position;
-            if (lo > 0) {
-                st.aboveIdx = lo - 1;
+            return st;
+        }
+
+        // Player drove a faster local PB than their existing TMX record (not yet uploaded)
+        if (lo >= selfIdx) {
+            // Improved PB without passing anyone above: replace own slot in place
+            st.matchedExisting = true;
+            st.matchedIdx = selfIdx;
+            st.rank = g_entries[uint(selfIdx)].position;
+            st.displayTimeMs = pbMs;
+            if (selfIdx > 0) {
+                st.aboveIdx = selfIdx - 1;
                 st.aboveRank = g_entries[uint(st.aboveIdx)].position;
             }
-            st.belowIdx = lo;
-            st.belowRank = st.rank + 1;
+            if (selfIdx + 1 < n) {
+                st.belowIdx = selfIdx + 1;
+                st.belowRank = g_entries[uint(st.belowIdx)].position;
+            }
+            return st;
         }
+
+        // Passed one or more players above their old TMX record (lo < selfIdx)
+        st.rank = g_entries[uint(lo)].position;
+        if (lo > 0) {
+            st.aboveIdx = lo - 1;
+            st.aboveRank = g_entries[uint(st.aboveIdx)].position;
+        }
+        st.belowIdx = lo;
+        st.belowRank = st.rank + 1;
+        return st;
+    }
+
+    if (lo < n) {
+        // Player's local PB is not yet uploaded on TMX:
+        // inserting the player at index `lo` puts them at rank `g_entries[lo].position`,
+        // with `lo - 1` directly above and `lo` directly below (at rank + 1).
+        st.rank = g_entries[uint(lo)].position;
+        if (lo > 0) {
+            st.aboveIdx = lo - 1;
+            st.aboveRank = g_entries[uint(st.aboveIdx)].position;
+        }
+        st.belowIdx = lo;
+        st.belowRank = st.rank + 1;
     } else {
         // Slower than all records on TMX (no more pages left)
         st.rank = g_entries[uint(n - 1)].position + 1;
@@ -542,11 +728,13 @@ void TriggerReplayUpload() {
 
 void OnDisabled() {
     CancelPendingRequests();
+    if (g_tmxUserResolveReq != 0) { Net::Release(g_tmxUserResolveReq); g_tmxUserResolveReq = 0; }
     Shared::Remove("ume.medal.tmx_wr");
 }
 
 void OnDestroyed() {
     CancelPendingRequests();
+    if (g_tmxUserResolveReq != 0) { Net::Release(g_tmxUserResolveReq); g_tmxUserResolveReq = 0; }
     Shared::Remove("ume.medal.tmx_wr");
 }
 
@@ -557,6 +745,59 @@ void RenderMenu() {
 }
 
 void Update(float dt) {
+    // Sync TMX username automatically from Replay Bridge when connected
+    string bridgeUser = TrimSpaces(Net::BridgeGetTmxUser());
+    if (bridgeUser != "" && bridgeUser != g_lastBridgeUser) {
+        g_lastBridgeUser = bridgeUser;
+        string fallbackUid = ExtractFallbackTmxUid(bridgeUser);
+        if (fallbackUid != "") {
+            if (TrimSpaces(g_tmxUsername) == "" && fallbackUid != g_lastResolvedTmxUid && g_tmxUserResolveReq == 0) {
+                g_lastResolvedTmxUid = fallbackUid;
+                g_tmxUserResolveReq = Net::GetAsync("https://tmnf.exchange/api/users?id=" + fallbackUid + "&fields=UserId,Name");
+                g_tmxUserResolveAge = 0.0f;
+            }
+        } else if (!IsPlaceholderTmxName(bridgeUser)) {
+            if (!g_tmxUsernameManual || TrimSpaces(g_tmxUsername) == "") {
+                if (g_tmxUsername != bridgeUser) {
+                    g_tmxUsername = bridgeUser;
+                    SaveSettings();
+                    InvalidateSelfCache();
+                }
+            }
+        }
+    }
+
+    if (g_tmxUserResolveReq != 0) {
+        g_tmxUserResolveAge += dt;
+        if (Net::IsDone(g_tmxUserResolveReq)) {
+            int status = Net::GetStatus(g_tmxUserResolveReq);
+            string body = Net::GetBody(g_tmxUserResolveReq);
+            Net::Release(g_tmxUserResolveReq);
+            g_tmxUserResolveReq = 0;
+            g_tmxUserResolveAge = 0.0f;
+            if (status >= 200 && status < 300 && body != "") {
+                int doc = Json::Parse(body);
+                if (doc != 0) {
+                    string resolved = "";
+                    if (Json::GetArrayCount(doc, "Results") > 0) {
+                        resolved = TrimSpaces(Text::StripFormatCodes(Json::GetString(doc, "Results.0.Name")));
+                    }
+                    Json::Release(doc);
+                    if (!IsPlaceholderTmxName(resolved) && (!g_tmxUsernameManual || TrimSpaces(g_tmxUsername) == "")) {
+                        g_tmxUsername = resolved;
+                        SaveSettings();
+                        InvalidateSelfCache();
+                        print("Resolved TMX username from API for #" + g_lastResolvedTmxUid + ": " + g_tmxUsername);
+                    }
+                }
+            }
+        } else if (g_tmxUserResolveAge > REQ_TIMEOUT_SEC) {
+            Net::Release(g_tmxUserResolveReq);
+            g_tmxUserResolveReq = 0;
+            g_tmxUserResolveAge = 0.0f;
+        }
+    }
+
     string rawMap = Game::GetMapName();
     string uid = Game::GetMapUid();
     string mapKey = uid + "|" + rawMap;
@@ -571,8 +812,9 @@ void Update(float dt) {
         g_savedGhosts.resize(0);
         g_prevPbForUpload = Game::GetBestTime();
         g_sawRunningForUpload = false;
-        g_pendingAutoUploadTimer = 0.0f;
-        g_pendingAutoUploadPbMs = 0;
+        g_finishAwaitPb = false;
+        g_finishAwaitTimer = 0.0f;
+        g_finishRaceTimeMs = 0;
         g_lastUploadedPbMs = 0;
         StartMapLookup();
     } else if (rawMap == "" && g_lastMapKey != "") {
@@ -584,6 +826,9 @@ void Update(float dt) {
         g_trackId = 0;
         g_trackTitle = "";
         g_entries.resize(0);
+        InvalidateSelfCache();
+        g_uploadDetectPending = false;
+        g_uploadPreReplayIds.resize(0);
         g_savedGhosts.resize(0);
         g_restoredGhostsForMap = false;
         g_hasMoreReplays = false;
@@ -803,6 +1048,7 @@ void Update(float dt) {
             if (e.position <= 0) e.position = g_pendingJsonStartCount + i + 1;
             e.player = Text::StripFormatCodes(Json::GetString(g_pendingJsonDoc, bp + ".User.Name"));
             if (e.player == "") e.player = "Unknown";
+            e.playerNorm = NormalizeName(e.player);
             e.timeMs = Json::GetInt(g_pendingJsonDoc, bp + ".ReplayTime");
             e.cacheFilename = "TMX_" + g_trackId + "_R" + e.replayId + "_" + IO::SanitizeFilename(e.player) + ".Replay.Gbx";
             e.expectedPath = Net::GetReplayPath(e.cacheFilename);
@@ -822,6 +1068,44 @@ void Update(float dt) {
 
             if (g_pagesLoaded == 1) {
                 PublishWrMedal();
+            }
+
+            // If we refreshed right after an auto/manual Replay Bridge upload, detect the newly
+            // appearing replay at the uploaded PB time so we learn the user's exact TMX username
+            // even if the browser extension could not scrape it from the navbar.
+            if (g_uploadDetectPending && g_uploadDetectTrackId == g_trackId && g_uploadDetectPbMs > 0) {
+                if (!g_hasMoreReplays || g_lastEntryTimeMs > g_uploadDetectPbMs) {
+                    int newCount = 0;
+                    LeaderboardEntry@ newEntry = null;
+                    for (uint ei = 0; ei < g_entries.length(); ei++) {
+                        LeaderboardEntry@ cand = g_entries[ei];
+                        if (cand.timeMs < g_uploadDetectPbMs) continue;
+                        if (cand.timeMs > g_uploadDetectPbMs) break;
+                        bool existedBefore = false;
+                        for (uint pi = 0; pi < g_uploadPreReplayIds.length(); pi++) {
+                            if (g_uploadPreReplayIds[pi] == cand.replayId) {
+                                existedBefore = true;
+                                break;
+                            }
+                        }
+                        if (!existedBefore) {
+                            newCount++;
+                            @newEntry = cand;
+                        }
+                    }
+                    if (newCount == 1 && newEntry !is null && !IsPlaceholderTmxName(newEntry.player)) {
+                        if (!g_tmxUsernameManual || TrimSpaces(g_tmxUsername) == "") {
+                            if (NormalizeName(g_tmxUsername) != newEntry.playerNorm) {
+                                g_tmxUsername = newEntry.player;
+                                SaveSettings();
+                                InvalidateSelfCache();
+                                print("Detected TMX username from uploaded replay: " + g_tmxUsername);
+                            }
+                        }
+                    }
+                    g_uploadDetectPending = false;
+                    g_uploadPreReplayIds.resize(0);
+                }
             }
 
             if (g_entries.length() > 0) {
@@ -848,7 +1132,7 @@ void Update(float dt) {
     if (g_trackId > 0 && g_replaysReq == 0 && g_pendingJsonDoc == 0 && g_replaysRetryTimer <= 0.0f &&
         g_nextPageCooldown <= 0.0f && g_hasMoreReplays && g_pagesLoaded > 0) {
         int pbMs = Game::GetBestTime();
-        if (pbMs > 0 && pbMs > g_lastEntryTimeMs) {
+        if (pbMs > 0 && (pbMs > g_lastEntryTimeMs || (pbMs == g_lastEntryTimeMs && FindSelfEntryIndex() < 0))) {
             RequestNextReplaysPage();
         }
     }
@@ -908,6 +1192,20 @@ void Update(float dt) {
     if (g_postUploadRefreshTimer > 0.0f) {
         g_postUploadRefreshTimer -= dt;
         if (g_postUploadRefreshTimer <= 0.0f && g_trackId > 0 && g_replaysReq == 0 && g_pendingJsonDoc == 0) {
+            int targetPb = (g_lastUploadedPbMs > 0) ? g_lastUploadedPbMs : Game::GetBestTime();
+            g_uploadPreReplayIds.resize(0);
+            if (targetPb > 0) {
+                g_uploadDetectPending = true;
+                g_uploadDetectTrackId = g_trackId;
+                g_uploadDetectPbMs = targetPb;
+                for (uint ei = 0; ei < g_entries.length(); ei++) {
+                    if (g_entries[ei].timeMs == targetPb) {
+                        g_uploadPreReplayIds.insertLast(g_entries[ei].replayId);
+                    }
+                }
+            } else {
+                g_uploadDetectPending = false;
+            }
             FetchReplaysForTrack(g_trackId, g_trackTitle);
         }
     }
@@ -917,34 +1215,87 @@ void Update(float dt) {
         int curPb = Game::GetBestTime();
         if (rs == 1) {
             g_sawRunningForUpload = true;
-            if (g_prevPbForUpload <= 0 && curPb > 0) {
-                g_prevPbForUpload = curPb;
-            }
+            g_finishAwaitPb = false;
+            g_finishAwaitTimer = 0.0f;
+            // Always sync baseline PB while driving so a stale PB from the previous map
+            // on map-load never blocks a first finish on a new map.
+            g_prevPbForUpload = curPb;
         } else if (rs == 2 && g_sawRunningForUpload) {
             g_sawRunningForUpload = false;
-            if (!Game::IsRunInvalidForFinish() && curPb > 0 &&
-                (g_prevPbForUpload <= 0 || curPb < g_prevPbForUpload)) {
-                g_prevPbForUpload = curPb;
-                if (g_autoUploadPb && g_trackId > 0 && Net::BridgeIsConnected() && curPb != g_lastUploadedPbMs) {
-                    // Wait 1.2s for TMNF to flush Replays/Autosaves/.Replay.gbx to disk
-                    g_pendingAutoUploadTimer = 1.2f;
-                    g_pendingAutoUploadPbMs = curPb;
+            g_finishAwaitPb = true;
+            g_finishAwaitTimer = 0.0f;
+            g_finishRaceTimeMs = Game::GetRaceTime();
+        }
+
+        if (rs == 2 && g_finishAwaitPb) {
+            g_finishAwaitTimer += dt;
+            // On a first finish, TMNF may commit Game::GetBestTime() a few frames after
+            // raceState switches to 2; wait briefly for curPb > 0, or fall back to finish time.
+            int effectivePb = curPb;
+            if (effectivePb <= 0 && g_finishAwaitTimer >= 0.35f && g_finishRaceTimeMs > 0) {
+                effectivePb = g_finishRaceTimeMs;
+            }
+            if (effectivePb > 0) {
+                g_finishAwaitPb = false;
+                bool isInvalid = Game::IsRunInvalidForFinish();
+                bool isNewPb = (g_prevPbForUpload <= 0 || effectivePb < g_prevPbForUpload);
+                if (!isInvalid && isNewPb) {
+                    g_prevPbForUpload = effectivePb;
+                    bool bridgeUp = Net::BridgeIsConnected();
+                    if (g_autoUploadPb && g_trackId > 0 && bridgeUp && effectivePb != g_lastUploadedPbMs) {
+                        // Snapshot job details so auto-upload still succeeds if the player exits the map
+                        // right after finishing, and retry until TMNF flushes Autosaves/.Replay.gbx to disk.
+                        g_pendingUploadActive = true;
+                        g_pendingUploadTrackId = g_trackId;
+                        g_pendingUploadUid = g_curMapUid;
+                        g_pendingUploadMapName = g_curMapName;
+                        g_pendingUploadPbMs = effectivePb;
+                        g_pendingUploadElapsed = 0.0f;
+                        g_pendingUploadLeftFinish = false;
+                        g_pendingUploadPostLeaveTimer = 0.0f;
+                        g_pendingUploadRetryTimer = 0.0f;
+                        print("New PB (" + effectivePb + "ms) on TMX #" + g_trackId + "; waiting for autosave to flush...");
+                    } else if (g_autoUploadPb) {
+                        print("Skipped auto-upload for PB " + effectivePb + "ms (trackId=" + g_trackId + ", bridgeConnected=" + (bridgeUp ? 1 : 0) + ", lastUploaded=" + g_lastUploadedPbMs + ")");
+                    }
                 }
+            } else if (g_finishAwaitTimer >= 1.5f) {
+                g_finishAwaitPb = false;
             }
         }
     }
-    if (g_pendingAutoUploadTimer > 0.0f) {
-        g_pendingAutoUploadTimer -= dt;
-        if (g_pendingAutoUploadTimer <= 0.0f) {
-            int targetPb = g_pendingAutoUploadPbMs;
-            g_pendingAutoUploadPbMs = 0;
-            if (g_autoUploadPb && g_trackId > 0 && g_curMapUid != "" && Net::BridgeIsConnected() && !Net::BridgeHasActiveJob()) {
-                int jobId = Net::BridgeQueueUpload(g_trackId, g_curMapUid, g_curMapName);
-                if (jobId > 0) {
-                    g_lastUploadedPbMs = targetPb;
+    if (g_pendingUploadActive) {
+        g_pendingUploadElapsed += dt;
+        bool leftFinish = (!Game::IsInRace() || Game::GetRaceState() != 2 || g_curMapUid != g_pendingUploadUid);
+        if (leftFinish) {
+            g_pendingUploadLeftFinish = true;
+            g_pendingUploadPostLeaveTimer += dt;
+        }
+        bool readyToTry = (g_pendingUploadLeftFinish && g_pendingUploadPostLeaveTimer >= 0.8f) ||
+                          (g_pendingUploadElapsed >= 4.0f);
+        if (readyToTry) {
+            g_pendingUploadRetryTimer -= dt;
+            if (g_pendingUploadRetryTimer <= 0.0f) {
+                g_pendingUploadRetryTimer = 1.5f;
+                if (g_autoUploadPb && g_pendingUploadTrackId > 0 && g_pendingUploadUid != "" &&
+                    Net::BridgeIsConnected() && !Net::BridgeHasActiveJob()) {
+                    string replayPath = Net::BridgeFindReplayPath(g_pendingUploadUid);
+                    if (replayPath != "") {
+                        int jobId = Net::BridgeQueueUpload(g_pendingUploadTrackId, g_pendingUploadUid, g_pendingUploadMapName);
+                        if (jobId > 0) {
+                            if (g_pendingUploadUid == g_curMapUid) {
+                                g_lastUploadedPbMs = g_pendingUploadPbMs;
+                            }
+                            g_statusText = Net::BridgeGetLastMessage();
+                            g_pendingUploadActive = false;
+                        }
+                    }
                 }
-                g_statusText = Net::BridgeGetLastMessage();
             }
+        }
+        if (g_pendingUploadActive && g_pendingUploadElapsed >= 25.0f) {
+            print("Auto-upload timed out waiting for .Replay.gbx for " + g_pendingUploadMapName + " (TMX #" + g_pendingUploadTrackId + ").");
+            g_pendingUploadActive = false;
         }
     }
 }
@@ -1164,9 +1515,15 @@ void Render() {
         LeaderboardEntry@ e = g_entries[uint(i)];
         float ry = float(int(curY));
         if (st.valid && st.matchedExisting && st.matchedIdx == i) {
-            UI::DrawRectFilled(vec2(pos.x + 6.0f, ry - 1.0f), vec2(hudW - 12.0f, 18.0f), vec4(0.18f, 0.72f, 0.88f, 0.16f), 4.0f);
+            if (st.displayTimeMs > 0 && st.displayTimeMs < e.timeMs) {
+                DrawHudPbRow(pos, hudW, ry, "#" + e.position, st.displayTimeMs);
+            } else {
+                UI::DrawRectFilled(vec2(pos.x + 6.0f, ry - 1.0f), vec2(hudW - 12.0f, 18.0f), vec4(0.18f, 0.72f, 0.88f, 0.16f), 4.0f);
+                DrawHudEntryRow(pos, hudW, ry, e.position, e, "top");
+            }
+        } else {
+            DrawHudEntryRow(pos, hudW, ry, e.position, e, "top");
         }
-        DrawHudEntryRow(pos, hudW, ry, e.position, e, "top");
         curY += rowH;
     }
 
@@ -1181,7 +1538,8 @@ void Render() {
         }
         if (drawSelf) {
             string rankLbl = st.searching ? "..." : ("#" + st.rank);
-            DrawHudPbRow(pos, hudW, float(int(curY)), rankLbl, pbMs);
+            int shownPbMs = (st.valid && st.displayTimeMs > 0) ? st.displayTimeMs : pbMs;
+            DrawHudPbRow(pos, hudW, float(int(curY)), rankLbl, shownPbMs);
             curY += rowH;
         }
         if (drawBelow && st.belowIdx >= 0) {
@@ -1233,6 +1591,8 @@ void RenderInterface() {
         if (UI::Button("Load ID")) {
             int mid = int(parseInt(g_manualTrackId));
             if (mid > 0) {
+                g_uploadDetectPending = false;
+                g_uploadPreReplayIds.resize(0);
                 FetchReplaysForTrack(mid, g_curMapName != "" ? g_curMapName : ("Track #" + mid));
             }
         }
@@ -1282,7 +1642,8 @@ void RenderInterface() {
             if (st.searching) {
                 UI::TextColored(vec4(0.45f, 0.86f, 1.0f, 1.0f), "Finding exact rank on tmnf.exchange (" + g_entries.length() + " records scanned)...");
             } else if (st.valid) {
-                UI::TextColored(vec4(0.42f, 0.90f, 1.0f, 1.0f), myName + ": #" + st.rank + "  (PB: " + Text::FormatTimeMs(pbMs) + ")");
+                int shownPbMs = (st.displayTimeMs > 0) ? st.displayTimeMs : pbMs;
+                UI::TextColored(vec4(0.42f, 0.90f, 1.0f, 1.0f), myName + ": #" + st.rank + "  (PB: " + Text::FormatTimeMs(shownPbMs) + ")");
                 if (g_trackId > 0) {
                     UI::SameLine();
                     string upLbl = Net::BridgeHasActiveJob()
@@ -1293,11 +1654,11 @@ void RenderInterface() {
                     }
                 }
                 if (st.aboveIdx >= 0) {
-                    DrawWindowEntryRow(st.aboveRank, g_entries[uint(st.aboveIdx)], pbMs, "near_abv");
+                    DrawWindowEntryRow(st.aboveRank, g_entries[uint(st.aboveIdx)], shownPbMs, "near_abv");
                 }
-                UI::TextColored(vec4(0.32f, 0.98f, 0.65f, 1.0f), "       #" + st.rank + "  " + Text::FormatTimeMs(pbMs) + "  " + myName + "  (PB)");
+                UI::TextColored(vec4(0.32f, 0.98f, 0.65f, 1.0f), "       #" + st.rank + "  " + Text::FormatTimeMs(shownPbMs) + "  " + myName + "  (PB)");
                 if (st.belowIdx >= 0) {
-                    DrawWindowEntryRow(st.belowRank, g_entries[uint(st.belowIdx)], pbMs, "near_blw");
+                    DrawWindowEntryRow(st.belowRank, g_entries[uint(st.belowIdx)], shownPbMs, "near_blw");
                 }
             }
             UI::Separator();
@@ -1400,7 +1761,16 @@ void RenderInterface() {
             if (r != g_hudRows) { g_hudRows = r; changed = true; }
             float op = UI::SliderFloat("HUD opacity", g_bgOpacity, 0.25f, 1.0f);
             if (op != g_bgOpacity) { g_bgOpacity = op; changed = true; }
+            UI::SetNextItemWidth(180.0f);
+            string editedTmx = UI::InputText("TMX Username", g_tmxUsername);
+            if (editedTmx != g_tmxUsername) {
+                g_tmxUsername = editedTmx;
+                g_tmxUsernameManual = (TrimSpaces(g_tmxUsername) != "");
+                InvalidateSelfCache();
+                changed = true;
+            }
             if (changed) SaveSettings();
+            UI::TextColored(vec4(0.60f, 0.68f, 0.78f, 1.0f), "TMX Username matches your tmnf.exchange profile to your local PB (auto-detected via Replay Bridge).");
             UI::TextColored(vec4(0.60f, 0.68f, 0.78f, 1.0f), "Tip: Click eye icons directly on the HUD anytime, or press F4 to drag the HUD.");
         }
     }
