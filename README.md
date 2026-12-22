@@ -11,6 +11,14 @@ An AngelScript modding, overlay, and plugin platform for **TrackMania Nations Fo
 - **VS Code Autocomplete (`as.predefined`)**: https://tmnfplanet.github.io/tmnfplanet/downloads/as.predefined
 - **Community**: [Submit a Plugin](https://github.com/tmnfplanet/tmnfplanet/issues/new?template=submit-plugin.yml) | [Request a Plugin](https://github.com/tmnfplanet/tmnfplanet/issues/new?template=request-plugin.yml) | [Contributing Guide](CONTRIBUTING.md)
 
+## Screenshots
+
+![TMNFPlanet in-game driving HUDs](docs/screenshots/hud-driving.jpg)
+
+| Ghosts++ Scrubber & Multi-Ghost Playback | F3 Overlay Menu Bar & HUD Overview |
+| --- | --- |
+| ![TMNFPlanet Ghosts++ scrubber](docs/screenshots/ghosts-scrubber.jpg) | ![TMNFPlanet F3 overlay](docs/screenshots/f3-overlay.jpg) |
+
 ## Features
 
 - **`dinput8.dll` proxy loader**: Drop-in 32-bit proxy DLL that forwards all 6 exports (`DirectInput8Create`, `DllCanUnloadNow`, `DllGetClassObject`, `DllRegisterServer`, `DllUnregisterServer`, `GetdfDIJoystick`) to `SysWOW64\dinput8.dll`. Supports both Steam TMNF (`2.11.26`) and TMLoader (`2.12.0` / `2.12.0-compat`).
