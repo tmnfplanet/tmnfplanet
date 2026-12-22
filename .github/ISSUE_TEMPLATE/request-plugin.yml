@@ -1,0 +1,50 @@
+name: Request a Plugin
+description: Suggest an idea for a new TMNFPlanet plugin or HUD.
+title: "[Plugin Request] "
+labels: ["plugin-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for a TrackMania Nations Forever HUD, tool, or Openplanet-style plugin? Describe it below so maintainers or community developers can build it!
+
+  - type: input
+    id: plugin_idea
+    attributes:
+      label: Plugin Name / Idea
+      placeholder: e.g. Live PB Split Comparison Graph
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - HUD
+        - Maps
+        - Records
+        - Replays
+        - Stats
+        - Utilities
+        - Fun
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe what you want the plugin to do
+      description: Include any details, reference plugins (e.g. from TM2020 Openplanet), or screenshots if helpful.
+      placeholder: Explain how the plugin should work in-game...
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Why would this be useful? (Optional)
+      placeholder: Hunting campaign medals, grinding RPG maps, streaming, etc.
+    validations:
+      required: false

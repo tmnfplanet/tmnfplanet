@@ -1,0 +1,71 @@
+name: Submit a Plugin
+description: Submit a TMNFPlanet plugin to be reviewed and added to the public plugins directory.
+title: "[Plugin Submission] "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building a plugin for **TMNFPlanet**!
+        If you are comfortable with Git, you can also submit your plugin directly via a **Pull Request** adding your folder under `plugins/<PluginName>/` (see `CONTRIBUTING.md`). Otherwise, fill out this form and attach or link your plugin below.
+
+  - type: input
+    id: plugin_name
+    attributes:
+      label: Plugin Name
+      placeholder: e.g. Best Checkpoints HUD
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Author Name / GitHub Username
+      placeholder: e.g. yourusername
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - HUD
+        - Maps
+        - Records
+        - Replays
+        - Stats
+        - Utilities
+        - Fun
+        - Developer
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What does this plugin do?
+      description: Short summary shown on the TMNFPlanet Plugins page.
+      placeholder: Describe the plugin features and any shortcuts/settings...
+    validations:
+      required: true
+
+  - type: input
+    id: source_link
+    attributes:
+      label: Link to Plugin Source (GitHub repo, Gist, or attached .zip)
+      placeholder: https://github.com/you/your-tmnfplanet-plugin
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Plugin Checklist
+      options:
+        - label: My plugin includes an `info.toml` and `.as` AngelScript source file(s).
+          required: true
+        - label: My plugin does NOT alter vehicle physics, inputs, or game speed (vanilla physics integrity).
+          required: true
+        - label: I tested my plugin in TMNF (2.11.26 and/or TMLoader 2.12.0) and confirmed it compiles cleanly.
+          required: true

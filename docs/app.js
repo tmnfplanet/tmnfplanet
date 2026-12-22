@@ -54,6 +54,9 @@ async function resolveGithubLinks(version) {
   setHref("footerGithubLink", repoUrl);
   setHref("footerReleasesLink", releasesUrl);
   setHref("releasesLinkBtn", releasesUrl);
+  setHref("submitPluginBtn", `${repoUrl}/issues/new?template=submit-plugin.yml`);
+  setHref("requestPluginBtn", `${repoUrl}/issues/new?template=request-plugin.yml`);
+  setHref("pluginGuideBtn", `${repoUrl}/blob/main/CONTRIBUTING.md`);
   setHref("downloadFullBtn", fullFallback);
   setHref("cardFullDownload", fullFallback);
   setHref("cardCoreDownload", coreFallback);
@@ -149,10 +152,22 @@ function createPluginCard(plugin, { selectable }) {
     head.append(titleWrap);
   }
 
+  const badgeGroup = document.createElement("div");
+  badgeGroup.className = "badge-group";
+
   const badge = document.createElement("span");
   badge.className = `badge ${categoryClass(plugin.category)}`;
   badge.textContent = plugin.category;
-  head.append(badge);
+  badgeGroup.append(badge);
+
+  if (plugin.official === false) {
+    const commBadge = document.createElement("span");
+    commBadge.className = "badge community";
+    commBadge.textContent = "Community";
+    badgeGroup.append(commBadge);
+  }
+
+  head.append(badgeGroup);
 
   const desc = document.createElement("p");
   desc.className = "plugin-desc";

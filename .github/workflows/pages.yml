@@ -5,6 +5,8 @@ on:
     branches: ["main"]
     paths:
       - "docs/**"
+      - "plugins/**"
+      - "scripts/package_plugins.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -26,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Package public plugins for website
+        run: python3 scripts/package_plugins.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

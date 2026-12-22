@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: TMNFPlanet Website & Plugins Directory
+    url: https://tmnfplanet.github.io/tmnfplanet/plugins.html
+    about: Browse, search, and download all public TMNFPlanet plugins.
+  - name: Plugin Authoring Guide
+    url: https://github.com/tmnfplanet/tmnfplanet/blob/main/CONTRIBUTING.md
+    about: Learn how to write a TMNFPlanet plugin and submit it via Pull Request.
