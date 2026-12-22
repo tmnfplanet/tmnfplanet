@@ -5,7 +5,11 @@ An AngelScript modding, overlay, and plugin platform for **TrackMania Nations Fo
 > [!IMPORTANT]
 > **AI Disclaimer:** This entire project (including the C++ runtime, AngelScript engine bindings, all included plugins, the TMX Replay Bridge extension, and the website) was made with AI. Please review the source code and use it at your own discretion.
 
-Website & Plugins Directory: https://tmnfplanet.github.io/tmnfplanet/
+- **Website & Downloads**: https://tmnfplanet.github.io/tmnfplanet/
+- **Plugins Directory**: https://tmnfplanet.github.io/tmnfplanet/plugins.html
+- **Docs & API Reference**: https://tmnfplanet.github.io/tmnfplanet/api.html
+- **VS Code Autocomplete (`as.predefined`)**: https://tmnfplanet.github.io/tmnfplanet/downloads/as.predefined
+- **Community**: [Submit a Plugin](https://github.com/tmnfplanet/tmnfplanet/issues/new?template=submit-plugin.yml) | [Request a Plugin](https://github.com/tmnfplanet/tmnfplanet/issues/new?template=request-plugin.yml) | [Contributing Guide](CONTRIBUTING.md)
 
 ## Features
 
@@ -22,7 +26,7 @@ Website & Plugins Directory: https://tmnfplanet.github.io/tmnfplanet/
   - Folder plugins (`info.toml` + `.as` scripts)
   - Automatic file-watching hot-reload
   - Lifecycle callbacks: `Main()`, `Update(float dt)`, `Render()`, `RenderInterface()`, `RenderMenu()`, `OnDisabled()`, `OnDestroyed()`
-  - Built-in APIs: `print()`, `warn()`, `error()`, `vec2`/`vec3`/`vec4`, `Time::`, `IO::`, `UI::`, `Game::`, `Net::`, `Json::`, `Memory::`
+  - Built-in APIs: `print()`, `warn()`, `error()`, `vec2`/`vec3`/`vec4`, `Game::`, `UI::`, `IO::`, `Net::`, `Json::`, `Time::`, `Text::`, `Shared::`, `Input::`, `Memory::`
 
 ## Included Public Plugins
 
@@ -74,7 +78,9 @@ To uninstall:
 .\uninstall.ps1
 ```
 
-## Writing a Plugin
+## Writing & Submitting a Plugin
+
+See the full [Docs & API Reference](https://tmnfplanet.github.io/tmnfplanet/api.html), download [`as.predefined`](https://tmnfplanet.github.io/tmnfplanet/downloads/as.predefined) for VS Code AngelScript autocomplete, and read [CONTRIBUTING.md](CONTRIBUTING.md) to submit your plugin via Pull Request or the [Submit a Plugin](https://github.com/tmnfplanet/tmnfplanet/issues/new?template=submit-plugin.yml) form.
 
 Create a folder inside `<GameDir>\TMNFPlanet\Plugins\MyPlugin\`:
 
