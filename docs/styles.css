@@ -671,3 +671,137 @@ code {
 .footer-links a:hover {
   color: var(--text-primary);
 }
+
+/* Docs & API Page */
+.compact-list {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.code-card pre {
+  margin: 0.75rem 0 0;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #090c12;
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.code-card pre code {
+  background: transparent;
+  padding: 0;
+  color: #dbe7ff;
+}
+
+.api-mini-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-block-start: 0.75rem;
+}
+
+.api-mini-item {
+  display: grid;
+  gap: 0.25rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.api-mini-item:last-child {
+  padding-block-end: 0;
+  border-block-end: none;
+}
+
+.api-mini-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.api-ns-section {
+  margin-block-end: 2rem;
+}
+
+.api-ns-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-block-end: 0.45rem;
+}
+
+.api-ns-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  color: #93c5fd;
+}
+
+.api-ns-desc {
+  margin: 0 0 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.api-fn-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.api-fn-row {
+  display: flex;
+  align-items: safe center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.api-fn-row:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-elevated);
+}
+
+.api-fn-main {
+  min-inline-size: 0;
+  flex: 1 1 320px;
+}
+
+.api-sig {
+  display: inline-block;
+  font-size: 0.88rem;
+  color: #e2ecff;
+  word-break: break-word;
+}
+
+.api-fn-meta {
+  margin-block-start: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.api-fn-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.api-src-link {
+  font-size: 0.78rem;
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  color: var(--text-muted);
+}
+
+.api-src-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}

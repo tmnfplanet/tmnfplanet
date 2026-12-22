@@ -1,0 +1,294 @@
+// TMNFPlanet AngelScript Predefined API Stubs (as.predefined)
+// Auto-generated from TMNFPlanet v0.1.0 C++ bindings.
+// Place this file in your plugin workspace root for VS Code AngelScript autocomplete.
+
+class vec2 {
+    float x;
+    float y;
+    vec2();
+    vec2(float, float);
+    float Length() const;
+}
+
+class vec3 {
+    float x;
+    float y;
+    float z;
+    vec3();
+    vec3(float, float, float);
+    float Length() const;
+}
+
+class vec4 {
+    float x;
+    float y;
+    float z;
+    float w;
+    vec4();
+    vec4(float, float, float, float);
+}
+
+namespace Game {
+    float GetFPS();
+    float GetDeltaTime();
+    vec2 GetWindowSize();
+    string GetWindowTitle();
+    bool IsInRace();
+    bool IsInDialogs();
+    float GetSpeedKmh();
+    float GetFrontSpeedKmh();
+    float GetSideSpeedKmh();
+    int GetDisplaySpeedKmh();
+    float GetRPM();
+    int GetGear();
+    bool IsReverse();
+    bool IsTurbo();
+    float GetTurboRatio();
+    bool IsSliding();
+    int GetSlideState();
+    bool IsFreeWheeling();
+    vec3 GetLocalVelocity();
+    int GetWheelsOnGroundCount();
+    uint GetWheelsOnGroundMask();
+    uint GetWheelsSlippingMask();
+    bool IsWheelOnGround(int);
+    bool IsWheelSlipping(int);
+    int GetWheelSurfaceId(int);
+    float GetInputGas();
+    float GetInputBrake();
+    float GetInputSteer();
+    vec3 GetPosition();
+    vec3 GetVelocity();
+    int GetRaceState();
+    int GetRaceTime();
+    int GetBestTime();
+    int GetCurrentCheckpoint();
+    int GetCheckpointCount();
+    int GetCurrentLap();
+    int GetLapCount();
+    int GetRespawnCount();
+    int GetAuthorTime();
+    int GetGoldTime();
+    int GetSilverTime();
+    int GetBronzeTime();
+    int GetAuthorScore();
+    int GetGhostCount();
+    string GetGhostName(int);
+    string GetGhostLogin(int);
+    int GetGhostTime(int);
+    int GetGhostRespawns(int);
+    int GetGhostStunts(int);
+    bool GetGhostIsBest(int);
+    bool GetGhostIsCurrent(int);
+    bool IsBestGhostVisible();
+    bool SetBestGhostVisible(bool);
+    string GetTracksDir();
+    string GetMapName();
+    string GetMapAuthor();
+    string GetMapUid();
+    string GetPlayerName();
+    int GetPlayerCount();
+    bool CaptureVehicleState(int);
+    bool RestoreVehicleState(int, bool = true, bool = true, bool = true);
+    bool StartVehiclePreroll(int, float = 1.0f, bool = true, bool = true);
+    void CancelVehiclePreroll();
+    bool IsVehiclePrerollActive();
+    float GetVehiclePrerollRemaining();
+    float GetVehiclePrerollDuration();
+    void ClearVehicleStates();
+    bool HasVehicleState(int);
+    float GetVehicleStateSpeedKmh(int);
+    void MarkRunInvalidForFinish();
+    bool IsRunInvalidForFinish();
+    int GetRewindSampleCount(int);
+    int GetRewindSampleRaceTimeMs(int, int);
+    float GetRewindSampleSpeedKmh(int, int);
+    int GetRewindSampleCheckpoint(int, int);
+    int FindRewindSampleByTimeMs(int, int);
+    bool RewindPreview(int, int);
+    void RewindCancelPreview();
+    bool IsRewindPreviewActive();
+    bool RewindResume(int, int, float = 1.0f);
+    void ClearRewindTapes();
+    bool LoadMapNow(const string &in);
+    bool WatchReplay(const string &in);
+    bool AddReplayGhost(const string &in, bool = false);
+    bool RemoveReplayGhost(const string &in);
+    void ClearAddedGhosts();
+    bool HasAddedGhost(const string &in);
+    int GetAddedGhostCount();
+    bool IsSpectatingGhost();
+    string GetSpectatingGhostName();
+    void StopSpectatingGhost(bool = true);
+    bool SpectateGhost(int);
+    int GetSpectatingGhostIndex();
+    int GetSpectatingGhostTimeMs();
+    int GetSpectatingGhostDurationMs();
+    bool IsGhostScrubPaused();
+    void SetGhostScrubPaused(bool);
+    float GetGhostScrubSpeed();
+    void SetGhostScrubSpeed(float);
+    void SetGhostScrubTimeMs(int);
+    void StepGhostScrubMs(int);
+    bool IsGhostScrubLoop();
+    void SetGhostScrubLoop(bool);
+    bool IsGhostScrubSyncAll();
+    void SetGhostScrubSyncAll(bool);
+    int GetGhostCameraIndex();
+    int GetGhostCameraCount();
+    bool SetGhostCameraIndex(int);
+    string GetLastLoaderStatus();
+    uint GetAppPtr();
+    uint GetPlaygroundPtr();
+    uint GetPlayerPtr();
+    uint GetPlayerInfoPtr();
+    uint GetVehiclePtr();
+}
+
+namespace UI {
+    bool IsOverlayShown();
+    bool IsHudEditMode();
+    void SetHudEditMode(bool);
+    vec2 HudWidget(const string &in, const vec2 &in, const vec2 &in);
+    void SetHudPos(const string &in, const vec2 &in);
+    void ResetHudPos(const string &in);
+    bool Begin(const string &in, int = 0);
+    bool Begin(const string &in, bool &inout, int = 0);
+    void End();
+    void SetNextWindowSize(const vec2 &in);
+    void SetNextWindowPos(const vec2 &in);
+    void Text(const string &in);
+    void TextColored(const vec4 &in, const string &in);
+    bool Button(const string &in);
+    bool Checkbox(const string &in, bool);
+    float SliderFloat(const string &in, float, float, float);
+    int SliderInt(const string &in, int, int, int);
+    void Separator();
+    void SameLine();
+    void Spacing();
+    void Dummy(const vec2 &in);
+    void SetNextItemWidth(float);
+    bool CollapsingHeader(const string &in);
+    bool Selectable(const string &in, bool = false);
+    void BeginChild(const string &in, const vec2 &in, bool = false);
+    void EndChild();
+    string InputText(const string &in, const string &in);
+    int Combo(const string &in, int, const string &in);
+    bool MenuItem(const string &in, const string &in = "", bool = false);
+    bool BeginMenu(const string &in);
+    void EndMenu();
+    void DrawRectFilled(const vec2 &in, const vec2 &in, const vec4 &in, float = 0.0f);
+    void DrawRectFilledMultiColor(const vec2 &in, const vec2 &in, const vec4 &in, const vec4 &in, const vec4 &in, const vec4 &in);
+    void DrawCard(const vec2 &in, const vec2 &in, float = 0.80f, float = 8.0f);
+    void DrawCard(const vec2 &in, const vec2 &in, float, float, const vec4 &in);
+    void DrawRect(const vec2 &in, const vec2 &in, const vec4 &in, float = 0.0f, float = 1.0f);
+    void DrawLine(const vec2 &in, const vec2 &in, const vec4 &in, float = 1.0f);
+    void DrawCircleFilled(const vec2 &in, float, const vec4 &in);
+    void DrawCircle(const vec2 &in, float, const vec4 &in, float = 1.0f);
+    void DrawTriangleFilled(const vec2 &in, const vec2 &in, const vec2 &in, const vec4 &in);
+    void DrawText(const vec2 &in, const string &in, const vec4 &in);
+    void DrawTextEx(const vec2 &in, const string &in, const vec4 &in, float);
+    void DrawTextBold(const vec2 &in, const string &in, const vec4 &in, float = 0.0f);
+    void DrawTextShadow(const vec2 &in, const string &in, const vec4 &in, float = 0.0f, bool = false);
+    vec2 MeasureText(const string &in);
+    vec2 MeasureTextEx(const string &in, float);
+    vec2 MeasureTextBold(const string &in, float = 0.0f);
+    bool EyeToggleButton(const string &in, bool);
+    bool HudEyeButton(const string &in, const vec2 &in, float, bool);
+    bool HudButton(const string &in, const vec2 &in, const vec2 &in, const string &in);
+    bool HudButtonColored(const string &in, const vec2 &in, const vec2 &in, const string &in, const vec4 &in, const vec4 &in, bool = true);
+    void HudCaptureMouseRect(const vec2 &in, const vec2 &in);
+    bool HudScrubber(const string &in, const vec2 &in, const vec2 &in, float &inout, float, float);
+}
+
+namespace IO {
+    bool FileExists(const string &in);
+    string ReadText(const string &in);
+    bool WriteText(const string &in, const string &in);
+    bool DeleteFile(const string &in);
+    string SanitizeFilename(const string &in);
+    string ListFiles(const string &in);
+    bool OpenFolder(const string &in);
+    bool OpenUrl(const string &in);
+    bool SetClipboardText(const string &in);
+}
+
+namespace Net {
+    int GetAsync(const string &in);
+    int DownloadTrackAsync(const string &in, const string &in);
+    int DownloadReplayAsync(const string &in, const string &in);
+    string GetTrackCachePath(const string &in);
+    string GetReplayPath(const string &in);
+    string GetReplayCachePath(const string &in);
+    bool IsDone(int);
+    int GetStatus(int);
+    string GetBody(int);
+    string GetError(int);
+    void Release(int);
+    string UrlEncode(const string &in);
+    bool BridgeIsRunning();
+    bool BridgeIsConnected();
+    string BridgeGetToken();
+    string BridgeGetTmxUser();
+    int BridgeGetPort();
+    int BridgeQueueUpload(int, const string &in, const string &in);
+    bool BridgeHasActiveJob();
+    int BridgeGetResultSeq();
+    bool BridgeGetLastResultOk();
+    bool BridgeGetLastResultNeedsLogin();
+    int BridgeGetLastResultTrackId();
+    string BridgeGetLastMessage();
+    string BridgeFindReplayPath(const string &in);
+}
+
+namespace Json {
+    int Parse(const string &in);
+    void Release(int);
+    int GetArrayCount(int, const string &in = "");
+    string GetString(int, const string &in);
+    int GetInt(int, const string &in);
+    bool GetBool(int, const string &in);
+    int GetArrayCount(const string &in, const string &in = "");
+    string GetString(const string &in, const string &in);
+    int GetInt(const string &in, const string &in);
+    bool GetBool(const string &in, const string &in);
+}
+
+namespace Time {
+    uint64 get_Now() property;
+    int64 get_Stamp() property;
+    string FormatStamp(int64);
+}
+
+namespace Text {
+    string StripFormatCodes(const string &in);
+    string FormatTimeMs(int);
+    string FormatDurationSec(int);
+}
+
+namespace Shared {
+    void Set(const string &in, const string &in);
+    string Get(const string &in);
+    void Remove(const string &in);
+    string ListKeys(const string &in = "");
+}
+
+namespace Input {
+    bool IsKeyDown(int);
+    bool WasKeyPressed(int);
+}
+
+namespace Memory {
+    uint GetModuleBase();
+    uint ReadUInt32(uint);
+    int ReadInt32(uint);
+    float ReadFloat(uint);
+    string ReadString(uint);
+    string ReadWideString(uint);
+    uint FindPattern(const string &in);
+}
+
+// Global functions
+void print(const string &in);
+void warn(const string &in);
+void error(const string &in);

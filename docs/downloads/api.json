@@ -1,0 +1,2250 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-12-22T13:26:48Z",
+  "callbacks": [
+    {
+      "signature": "void Main()",
+      "doc": "Called once when the plugin is loaded or reloaded."
+    },
+    {
+      "signature": "void Update(float dt)",
+      "doc": "Called every frame with delta time in seconds."
+    },
+    {
+      "signature": "void Render()",
+      "doc": "Called every frame (even when F3 overlay is hidden). Draw HUD widgets here."
+    },
+    {
+      "signature": "void RenderInterface()",
+      "doc": "Called every frame while the F3 overlay is visible. Draw ImGui windows here."
+    },
+    {
+      "signature": "void RenderMenu()",
+      "doc": "Called inside the F3 Plugins dropdown menu. Add UI::MenuItem entries here."
+    },
+    {
+      "signature": "void OnDisabled()",
+      "doc": "Called when the user disables the plugin in the Plugin Manager."
+    },
+    {
+      "signature": "void OnDestroyed()",
+      "doc": "Called before unloading or hot-reloading the plugin."
+    }
+  ],
+  "types": [
+    {
+      "name": "vec2",
+      "constructors": [
+        "vec2()",
+        "vec2(float, float)"
+      ],
+      "properties": [
+        "float x",
+        "float y"
+      ],
+      "methods": [
+        "float Length() const"
+      ],
+      "sourceFile": "bindings_core.cpp",
+      "line": 376
+    },
+    {
+      "name": "vec3",
+      "constructors": [
+        "vec3()",
+        "vec3(float, float, float)"
+      ],
+      "properties": [
+        "float x",
+        "float y",
+        "float z"
+      ],
+      "methods": [
+        "float Length() const"
+      ],
+      "sourceFile": "bindings_core.cpp",
+      "line": 384
+    },
+    {
+      "name": "vec4",
+      "constructors": [
+        "vec4()",
+        "vec4(float, float, float, float)"
+      ],
+      "properties": [
+        "float x",
+        "float y",
+        "float z",
+        "float w"
+      ],
+      "methods": [],
+      "sourceFile": "bindings_core.cpp",
+      "line": 393
+    }
+  ],
+  "namespaces": [
+    {
+      "name": "Game",
+      "description": "Live TrackMania Nations Forever telemetry, race state, map info, checkpoints, medals, vehicle physics, and ghost/replay state.",
+      "functions": [
+        {
+          "name": "GetFPS",
+          "returnType": "float",
+          "signature": "float GetFPS()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 260
+        },
+        {
+          "name": "GetDeltaTime",
+          "returnType": "float",
+          "signature": "float GetDeltaTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 261
+        },
+        {
+          "name": "GetWindowSize",
+          "returnType": "vec2",
+          "signature": "vec2 GetWindowSize()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 262
+        },
+        {
+          "name": "GetWindowTitle",
+          "returnType": "string",
+          "signature": "string GetWindowTitle()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 263
+        },
+        {
+          "name": "IsInRace",
+          "returnType": "bool",
+          "signature": "bool IsInRace()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 265
+        },
+        {
+          "name": "IsInDialogs",
+          "returnType": "bool",
+          "signature": "bool IsInDialogs()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 266
+        },
+        {
+          "name": "GetSpeedKmh",
+          "returnType": "float",
+          "signature": "float GetSpeedKmh()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 267
+        },
+        {
+          "name": "GetFrontSpeedKmh",
+          "returnType": "float",
+          "signature": "float GetFrontSpeedKmh()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 268
+        },
+        {
+          "name": "GetSideSpeedKmh",
+          "returnType": "float",
+          "signature": "float GetSideSpeedKmh()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 269
+        },
+        {
+          "name": "GetDisplaySpeedKmh",
+          "returnType": "int",
+          "signature": "int GetDisplaySpeedKmh()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 270
+        },
+        {
+          "name": "GetRPM",
+          "returnType": "float",
+          "signature": "float GetRPM()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 271
+        },
+        {
+          "name": "GetGear",
+          "returnType": "int",
+          "signature": "int GetGear()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 272
+        },
+        {
+          "name": "IsReverse",
+          "returnType": "bool",
+          "signature": "bool IsReverse()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 273
+        },
+        {
+          "name": "IsTurbo",
+          "returnType": "bool",
+          "signature": "bool IsTurbo()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 274
+        },
+        {
+          "name": "GetTurboRatio",
+          "returnType": "float",
+          "signature": "float GetTurboRatio()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 275
+        },
+        {
+          "name": "IsSliding",
+          "returnType": "bool",
+          "signature": "bool IsSliding()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 276
+        },
+        {
+          "name": "GetSlideState",
+          "returnType": "int",
+          "signature": "int GetSlideState()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 277
+        },
+        {
+          "name": "IsFreeWheeling",
+          "returnType": "bool",
+          "signature": "bool IsFreeWheeling()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 278
+        },
+        {
+          "name": "GetLocalVelocity",
+          "returnType": "vec3",
+          "signature": "vec3 GetLocalVelocity()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 279
+        },
+        {
+          "name": "GetWheelsOnGroundCount",
+          "returnType": "int",
+          "signature": "int GetWheelsOnGroundCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 280
+        },
+        {
+          "name": "GetWheelsOnGroundMask",
+          "returnType": "uint",
+          "signature": "uint GetWheelsOnGroundMask()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 281
+        },
+        {
+          "name": "GetWheelsSlippingMask",
+          "returnType": "uint",
+          "signature": "uint GetWheelsSlippingMask()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 282
+        },
+        {
+          "name": "IsWheelOnGround",
+          "returnType": "bool",
+          "signature": "bool IsWheelOnGround(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 283
+        },
+        {
+          "name": "IsWheelSlipping",
+          "returnType": "bool",
+          "signature": "bool IsWheelSlipping(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 284
+        },
+        {
+          "name": "GetWheelSurfaceId",
+          "returnType": "int",
+          "signature": "int GetWheelSurfaceId(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 285
+        },
+        {
+          "name": "GetInputGas",
+          "returnType": "float",
+          "signature": "float GetInputGas()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 287
+        },
+        {
+          "name": "GetInputBrake",
+          "returnType": "float",
+          "signature": "float GetInputBrake()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 288
+        },
+        {
+          "name": "GetInputSteer",
+          "returnType": "float",
+          "signature": "float GetInputSteer()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 289
+        },
+        {
+          "name": "GetPosition",
+          "returnType": "vec3",
+          "signature": "vec3 GetPosition()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 291
+        },
+        {
+          "name": "GetVelocity",
+          "returnType": "vec3",
+          "signature": "vec3 GetVelocity()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 292
+        },
+        {
+          "name": "GetRaceState",
+          "returnType": "int",
+          "signature": "int GetRaceState()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 294
+        },
+        {
+          "name": "GetRaceTime",
+          "returnType": "int",
+          "signature": "int GetRaceTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 295
+        },
+        {
+          "name": "GetBestTime",
+          "returnType": "int",
+          "signature": "int GetBestTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 296
+        },
+        {
+          "name": "GetCurrentCheckpoint",
+          "returnType": "int",
+          "signature": "int GetCurrentCheckpoint()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 297
+        },
+        {
+          "name": "GetCheckpointCount",
+          "returnType": "int",
+          "signature": "int GetCheckpointCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 298
+        },
+        {
+          "name": "GetCurrentLap",
+          "returnType": "int",
+          "signature": "int GetCurrentLap()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 299
+        },
+        {
+          "name": "GetLapCount",
+          "returnType": "int",
+          "signature": "int GetLapCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 300
+        },
+        {
+          "name": "GetRespawnCount",
+          "returnType": "int",
+          "signature": "int GetRespawnCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 301
+        },
+        {
+          "name": "GetAuthorTime",
+          "returnType": "int",
+          "signature": "int GetAuthorTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 303
+        },
+        {
+          "name": "GetGoldTime",
+          "returnType": "int",
+          "signature": "int GetGoldTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 304
+        },
+        {
+          "name": "GetSilverTime",
+          "returnType": "int",
+          "signature": "int GetSilverTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 305
+        },
+        {
+          "name": "GetBronzeTime",
+          "returnType": "int",
+          "signature": "int GetBronzeTime()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 306
+        },
+        {
+          "name": "GetAuthorScore",
+          "returnType": "int",
+          "signature": "int GetAuthorScore()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 307
+        },
+        {
+          "name": "GetGhostCount",
+          "returnType": "int",
+          "signature": "int GetGhostCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 309
+        },
+        {
+          "name": "GetGhostName",
+          "returnType": "string",
+          "signature": "string GetGhostName(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 310
+        },
+        {
+          "name": "GetGhostLogin",
+          "returnType": "string",
+          "signature": "string GetGhostLogin(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 311
+        },
+        {
+          "name": "GetGhostTime",
+          "returnType": "int",
+          "signature": "int GetGhostTime(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 312
+        },
+        {
+          "name": "GetGhostRespawns",
+          "returnType": "int",
+          "signature": "int GetGhostRespawns(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 313
+        },
+        {
+          "name": "GetGhostStunts",
+          "returnType": "int",
+          "signature": "int GetGhostStunts(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 314
+        },
+        {
+          "name": "GetGhostIsBest",
+          "returnType": "bool",
+          "signature": "bool GetGhostIsBest(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 315
+        },
+        {
+          "name": "GetGhostIsCurrent",
+          "returnType": "bool",
+          "signature": "bool GetGhostIsCurrent(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 316
+        },
+        {
+          "name": "IsBestGhostVisible",
+          "returnType": "bool",
+          "signature": "bool IsBestGhostVisible()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 317
+        },
+        {
+          "name": "SetBestGhostVisible",
+          "returnType": "bool",
+          "signature": "bool SetBestGhostVisible(bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 318
+        },
+        {
+          "name": "GetTracksDir",
+          "returnType": "string",
+          "signature": "string GetTracksDir()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 319
+        },
+        {
+          "name": "GetMapName",
+          "returnType": "string",
+          "signature": "string GetMapName()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 321
+        },
+        {
+          "name": "GetMapAuthor",
+          "returnType": "string",
+          "signature": "string GetMapAuthor()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 322
+        },
+        {
+          "name": "GetMapUid",
+          "returnType": "string",
+          "signature": "string GetMapUid()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 323
+        },
+        {
+          "name": "GetPlayerName",
+          "returnType": "string",
+          "signature": "string GetPlayerName()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 324
+        },
+        {
+          "name": "GetPlayerCount",
+          "returnType": "int",
+          "signature": "int GetPlayerCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 325
+        },
+        {
+          "name": "CaptureVehicleState",
+          "returnType": "bool",
+          "signature": "bool CaptureVehicleState(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 327
+        },
+        {
+          "name": "RestoreVehicleState",
+          "returnType": "bool",
+          "signature": "bool RestoreVehicleState(int, bool = true, bool = true, bool = true)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 328
+        },
+        {
+          "name": "StartVehiclePreroll",
+          "returnType": "bool",
+          "signature": "bool StartVehiclePreroll(int, float = 1.0f, bool = true, bool = true)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 329
+        },
+        {
+          "name": "CancelVehiclePreroll",
+          "returnType": "void",
+          "signature": "void CancelVehiclePreroll()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 330
+        },
+        {
+          "name": "IsVehiclePrerollActive",
+          "returnType": "bool",
+          "signature": "bool IsVehiclePrerollActive()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 331
+        },
+        {
+          "name": "GetVehiclePrerollRemaining",
+          "returnType": "float",
+          "signature": "float GetVehiclePrerollRemaining()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 332
+        },
+        {
+          "name": "GetVehiclePrerollDuration",
+          "returnType": "float",
+          "signature": "float GetVehiclePrerollDuration()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 333
+        },
+        {
+          "name": "ClearVehicleStates",
+          "returnType": "void",
+          "signature": "void ClearVehicleStates()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 334
+        },
+        {
+          "name": "HasVehicleState",
+          "returnType": "bool",
+          "signature": "bool HasVehicleState(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 335
+        },
+        {
+          "name": "GetVehicleStateSpeedKmh",
+          "returnType": "float",
+          "signature": "float GetVehicleStateSpeedKmh(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 336
+        },
+        {
+          "name": "MarkRunInvalidForFinish",
+          "returnType": "void",
+          "signature": "void MarkRunInvalidForFinish()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 337
+        },
+        {
+          "name": "IsRunInvalidForFinish",
+          "returnType": "bool",
+          "signature": "bool IsRunInvalidForFinish()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 338
+        },
+        {
+          "name": "GetRewindSampleCount",
+          "returnType": "int",
+          "signature": "int GetRewindSampleCount(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 340
+        },
+        {
+          "name": "GetRewindSampleRaceTimeMs",
+          "returnType": "int",
+          "signature": "int GetRewindSampleRaceTimeMs(int, int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 341
+        },
+        {
+          "name": "GetRewindSampleSpeedKmh",
+          "returnType": "float",
+          "signature": "float GetRewindSampleSpeedKmh(int, int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 342
+        },
+        {
+          "name": "GetRewindSampleCheckpoint",
+          "returnType": "int",
+          "signature": "int GetRewindSampleCheckpoint(int, int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 343
+        },
+        {
+          "name": "FindRewindSampleByTimeMs",
+          "returnType": "int",
+          "signature": "int FindRewindSampleByTimeMs(int, int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 344
+        },
+        {
+          "name": "RewindPreview",
+          "returnType": "bool",
+          "signature": "bool RewindPreview(int, int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 345
+        },
+        {
+          "name": "RewindCancelPreview",
+          "returnType": "void",
+          "signature": "void RewindCancelPreview()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 346
+        },
+        {
+          "name": "IsRewindPreviewActive",
+          "returnType": "bool",
+          "signature": "bool IsRewindPreviewActive()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 347
+        },
+        {
+          "name": "RewindResume",
+          "returnType": "bool",
+          "signature": "bool RewindResume(int, int, float = 1.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 348
+        },
+        {
+          "name": "ClearRewindTapes",
+          "returnType": "void",
+          "signature": "void ClearRewindTapes()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 349
+        },
+        {
+          "name": "LoadMapNow",
+          "returnType": "bool",
+          "signature": "bool LoadMapNow(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 351
+        },
+        {
+          "name": "WatchReplay",
+          "returnType": "bool",
+          "signature": "bool WatchReplay(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 352
+        },
+        {
+          "name": "AddReplayGhost",
+          "returnType": "bool",
+          "signature": "bool AddReplayGhost(const string &in, bool = false)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 353
+        },
+        {
+          "name": "RemoveReplayGhost",
+          "returnType": "bool",
+          "signature": "bool RemoveReplayGhost(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 354
+        },
+        {
+          "name": "ClearAddedGhosts",
+          "returnType": "void",
+          "signature": "void ClearAddedGhosts()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 355
+        },
+        {
+          "name": "HasAddedGhost",
+          "returnType": "bool",
+          "signature": "bool HasAddedGhost(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 356
+        },
+        {
+          "name": "GetAddedGhostCount",
+          "returnType": "int",
+          "signature": "int GetAddedGhostCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 357
+        },
+        {
+          "name": "IsSpectatingGhost",
+          "returnType": "bool",
+          "signature": "bool IsSpectatingGhost()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 358
+        },
+        {
+          "name": "GetSpectatingGhostName",
+          "returnType": "string",
+          "signature": "string GetSpectatingGhostName()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 359
+        },
+        {
+          "name": "StopSpectatingGhost",
+          "returnType": "void",
+          "signature": "void StopSpectatingGhost(bool = true)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 360
+        },
+        {
+          "name": "SpectateGhost",
+          "returnType": "bool",
+          "signature": "bool SpectateGhost(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 361
+        },
+        {
+          "name": "GetSpectatingGhostIndex",
+          "returnType": "int",
+          "signature": "int GetSpectatingGhostIndex()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 362
+        },
+        {
+          "name": "GetSpectatingGhostTimeMs",
+          "returnType": "int",
+          "signature": "int GetSpectatingGhostTimeMs()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 363
+        },
+        {
+          "name": "GetSpectatingGhostDurationMs",
+          "returnType": "int",
+          "signature": "int GetSpectatingGhostDurationMs()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 364
+        },
+        {
+          "name": "IsGhostScrubPaused",
+          "returnType": "bool",
+          "signature": "bool IsGhostScrubPaused()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 365
+        },
+        {
+          "name": "SetGhostScrubPaused",
+          "returnType": "void",
+          "signature": "void SetGhostScrubPaused(bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 366
+        },
+        {
+          "name": "GetGhostScrubSpeed",
+          "returnType": "float",
+          "signature": "float GetGhostScrubSpeed()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 367
+        },
+        {
+          "name": "SetGhostScrubSpeed",
+          "returnType": "void",
+          "signature": "void SetGhostScrubSpeed(float)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 368
+        },
+        {
+          "name": "SetGhostScrubTimeMs",
+          "returnType": "void",
+          "signature": "void SetGhostScrubTimeMs(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 369
+        },
+        {
+          "name": "StepGhostScrubMs",
+          "returnType": "void",
+          "signature": "void StepGhostScrubMs(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 370
+        },
+        {
+          "name": "IsGhostScrubLoop",
+          "returnType": "bool",
+          "signature": "bool IsGhostScrubLoop()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 371
+        },
+        {
+          "name": "SetGhostScrubLoop",
+          "returnType": "void",
+          "signature": "void SetGhostScrubLoop(bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 372
+        },
+        {
+          "name": "IsGhostScrubSyncAll",
+          "returnType": "bool",
+          "signature": "bool IsGhostScrubSyncAll()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 373
+        },
+        {
+          "name": "SetGhostScrubSyncAll",
+          "returnType": "void",
+          "signature": "void SetGhostScrubSyncAll(bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 374
+        },
+        {
+          "name": "GetGhostCameraIndex",
+          "returnType": "int",
+          "signature": "int GetGhostCameraIndex()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 375
+        },
+        {
+          "name": "GetGhostCameraCount",
+          "returnType": "int",
+          "signature": "int GetGhostCameraCount()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 376
+        },
+        {
+          "name": "SetGhostCameraIndex",
+          "returnType": "bool",
+          "signature": "bool SetGhostCameraIndex(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 377
+        },
+        {
+          "name": "GetLastLoaderStatus",
+          "returnType": "string",
+          "signature": "string GetLastLoaderStatus()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 378
+        },
+        {
+          "name": "GetAppPtr",
+          "returnType": "uint",
+          "signature": "uint GetAppPtr()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 380
+        },
+        {
+          "name": "GetPlaygroundPtr",
+          "returnType": "uint",
+          "signature": "uint GetPlaygroundPtr()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 381
+        },
+        {
+          "name": "GetPlayerPtr",
+          "returnType": "uint",
+          "signature": "uint GetPlayerPtr()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 382
+        },
+        {
+          "name": "GetPlayerInfoPtr",
+          "returnType": "uint",
+          "signature": "uint GetPlayerInfoPtr()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 383
+        },
+        {
+          "name": "GetVehiclePtr",
+          "returnType": "uint",
+          "signature": "uint GetVehiclePtr()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 384
+        }
+      ]
+    },
+    {
+      "name": "UI",
+      "description": "Dear ImGui windows/controls (for RenderInterface/RenderMenu) plus HUD drawing and F4-movable widgets (for Render).",
+      "functions": [
+        {
+          "name": "IsOverlayShown",
+          "returnType": "bool",
+          "signature": "bool IsOverlayShown()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 652
+        },
+        {
+          "name": "IsHudEditMode",
+          "returnType": "bool",
+          "signature": "bool IsHudEditMode()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 653
+        },
+        {
+          "name": "SetHudEditMode",
+          "returnType": "void",
+          "signature": "void SetHudEditMode(bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 654
+        },
+        {
+          "name": "HudWidget",
+          "returnType": "vec2",
+          "signature": "vec2 HudWidget(const string &in, const vec2 &in, const vec2 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 655
+        },
+        {
+          "name": "SetHudPos",
+          "returnType": "void",
+          "signature": "void SetHudPos(const string &in, const vec2 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 656
+        },
+        {
+          "name": "ResetHudPos",
+          "returnType": "void",
+          "signature": "void ResetHudPos(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 657
+        },
+        {
+          "name": "Begin",
+          "returnType": "bool",
+          "signature": "bool Begin(const string &in, int = 0)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 658
+        },
+        {
+          "name": "Begin",
+          "returnType": "bool",
+          "signature": "bool Begin(const string &in, bool &inout, int = 0)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 659
+        },
+        {
+          "name": "End",
+          "returnType": "void",
+          "signature": "void End()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 660
+        },
+        {
+          "name": "SetNextWindowSize",
+          "returnType": "void",
+          "signature": "void SetNextWindowSize(const vec2 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 662
+        },
+        {
+          "name": "SetNextWindowPos",
+          "returnType": "void",
+          "signature": "void SetNextWindowPos(const vec2 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 663
+        },
+        {
+          "name": "Text",
+          "returnType": "void",
+          "signature": "void Text(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 665
+        },
+        {
+          "name": "TextColored",
+          "returnType": "void",
+          "signature": "void TextColored(const vec4 &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 666
+        },
+        {
+          "name": "Button",
+          "returnType": "bool",
+          "signature": "bool Button(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 667
+        },
+        {
+          "name": "Checkbox",
+          "returnType": "bool",
+          "signature": "bool Checkbox(const string &in, bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 668
+        },
+        {
+          "name": "SliderFloat",
+          "returnType": "float",
+          "signature": "float SliderFloat(const string &in, float, float, float)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 669
+        },
+        {
+          "name": "SliderInt",
+          "returnType": "int",
+          "signature": "int SliderInt(const string &in, int, int, int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 670
+        },
+        {
+          "name": "Separator",
+          "returnType": "void",
+          "signature": "void Separator()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 672
+        },
+        {
+          "name": "SameLine",
+          "returnType": "void",
+          "signature": "void SameLine()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 673
+        },
+        {
+          "name": "Spacing",
+          "returnType": "void",
+          "signature": "void Spacing()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 674
+        },
+        {
+          "name": "Dummy",
+          "returnType": "void",
+          "signature": "void Dummy(const vec2 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 675
+        },
+        {
+          "name": "SetNextItemWidth",
+          "returnType": "void",
+          "signature": "void SetNextItemWidth(float)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 676
+        },
+        {
+          "name": "CollapsingHeader",
+          "returnType": "bool",
+          "signature": "bool CollapsingHeader(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 677
+        },
+        {
+          "name": "Selectable",
+          "returnType": "bool",
+          "signature": "bool Selectable(const string &in, bool = false)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 678
+        },
+        {
+          "name": "BeginChild",
+          "returnType": "void",
+          "signature": "void BeginChild(const string &in, const vec2 &in, bool = false)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 679
+        },
+        {
+          "name": "EndChild",
+          "returnType": "void",
+          "signature": "void EndChild()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 680
+        },
+        {
+          "name": "InputText",
+          "returnType": "string",
+          "signature": "string InputText(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 681
+        },
+        {
+          "name": "Combo",
+          "returnType": "int",
+          "signature": "int Combo(const string &in, int, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 682
+        },
+        {
+          "name": "MenuItem",
+          "returnType": "bool",
+          "signature": "bool MenuItem(const string &in, const string &in = \"\", bool = false)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 684
+        },
+        {
+          "name": "BeginMenu",
+          "returnType": "bool",
+          "signature": "bool BeginMenu(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 685
+        },
+        {
+          "name": "EndMenu",
+          "returnType": "void",
+          "signature": "void EndMenu()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 686
+        },
+        {
+          "name": "DrawRectFilled",
+          "returnType": "void",
+          "signature": "void DrawRectFilled(const vec2 &in, const vec2 &in, const vec4 &in, float = 0.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 688
+        },
+        {
+          "name": "DrawRectFilledMultiColor",
+          "returnType": "void",
+          "signature": "void DrawRectFilledMultiColor(const vec2 &in, const vec2 &in, const vec4 &in, const vec4 &in, const vec4 &in, const vec4 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 689
+        },
+        {
+          "name": "DrawCard",
+          "returnType": "void",
+          "signature": "void DrawCard(const vec2 &in, const vec2 &in, float = 0.80f, float = 8.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 690
+        },
+        {
+          "name": "DrawCard",
+          "returnType": "void",
+          "signature": "void DrawCard(const vec2 &in, const vec2 &in, float, float, const vec4 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 691
+        },
+        {
+          "name": "DrawRect",
+          "returnType": "void",
+          "signature": "void DrawRect(const vec2 &in, const vec2 &in, const vec4 &in, float = 0.0f, float = 1.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 692
+        },
+        {
+          "name": "DrawLine",
+          "returnType": "void",
+          "signature": "void DrawLine(const vec2 &in, const vec2 &in, const vec4 &in, float = 1.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 693
+        },
+        {
+          "name": "DrawCircleFilled",
+          "returnType": "void",
+          "signature": "void DrawCircleFilled(const vec2 &in, float, const vec4 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 694
+        },
+        {
+          "name": "DrawCircle",
+          "returnType": "void",
+          "signature": "void DrawCircle(const vec2 &in, float, const vec4 &in, float = 1.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 695
+        },
+        {
+          "name": "DrawTriangleFilled",
+          "returnType": "void",
+          "signature": "void DrawTriangleFilled(const vec2 &in, const vec2 &in, const vec2 &in, const vec4 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 696
+        },
+        {
+          "name": "DrawText",
+          "returnType": "void",
+          "signature": "void DrawText(const vec2 &in, const string &in, const vec4 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 697
+        },
+        {
+          "name": "DrawTextEx",
+          "returnType": "void",
+          "signature": "void DrawTextEx(const vec2 &in, const string &in, const vec4 &in, float)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 698
+        },
+        {
+          "name": "DrawTextBold",
+          "returnType": "void",
+          "signature": "void DrawTextBold(const vec2 &in, const string &in, const vec4 &in, float = 0.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 699
+        },
+        {
+          "name": "DrawTextShadow",
+          "returnType": "void",
+          "signature": "void DrawTextShadow(const vec2 &in, const string &in, const vec4 &in, float = 0.0f, bool = false)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 700
+        },
+        {
+          "name": "MeasureText",
+          "returnType": "vec2",
+          "signature": "vec2 MeasureText(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 701
+        },
+        {
+          "name": "MeasureTextEx",
+          "returnType": "vec2",
+          "signature": "vec2 MeasureTextEx(const string &in, float)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 702
+        },
+        {
+          "name": "MeasureTextBold",
+          "returnType": "vec2",
+          "signature": "vec2 MeasureTextBold(const string &in, float = 0.0f)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 703
+        },
+        {
+          "name": "EyeToggleButton",
+          "returnType": "bool",
+          "signature": "bool EyeToggleButton(const string &in, bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 704
+        },
+        {
+          "name": "HudEyeButton",
+          "returnType": "bool",
+          "signature": "bool HudEyeButton(const string &in, const vec2 &in, float, bool)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 705
+        },
+        {
+          "name": "HudButton",
+          "returnType": "bool",
+          "signature": "bool HudButton(const string &in, const vec2 &in, const vec2 &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 706
+        },
+        {
+          "name": "HudButtonColored",
+          "returnType": "bool",
+          "signature": "bool HudButtonColored(const string &in, const vec2 &in, const vec2 &in, const string &in, const vec4 &in, const vec4 &in, bool = true)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 707
+        },
+        {
+          "name": "HudCaptureMouseRect",
+          "returnType": "void",
+          "signature": "void HudCaptureMouseRect(const vec2 &in, const vec2 &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 708
+        },
+        {
+          "name": "HudScrubber",
+          "returnType": "bool",
+          "signature": "bool HudScrubber(const string &in, const vec2 &in, const vec2 &in, float &inout, float, float)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_ui.cpp",
+          "line": 709
+        }
+      ]
+    },
+    {
+      "name": "IO",
+      "description": "Sandboxed file I/O under TMNFPlanet/PluginData, filename sanitization, clipboard, and folder/URL helpers.",
+      "functions": [
+        {
+          "name": "FileExists",
+          "returnType": "bool",
+          "signature": "bool FileExists(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 410
+        },
+        {
+          "name": "ReadText",
+          "returnType": "string",
+          "signature": "string ReadText(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 411
+        },
+        {
+          "name": "WriteText",
+          "returnType": "bool",
+          "signature": "bool WriteText(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 412
+        },
+        {
+          "name": "DeleteFile",
+          "returnType": "bool",
+          "signature": "bool DeleteFile(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 413
+        },
+        {
+          "name": "SanitizeFilename",
+          "returnType": "string",
+          "signature": "string SanitizeFilename(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 414
+        },
+        {
+          "name": "ListFiles",
+          "returnType": "string",
+          "signature": "string ListFiles(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 415
+        },
+        {
+          "name": "OpenFolder",
+          "returnType": "bool",
+          "signature": "bool OpenFolder(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 416
+        },
+        {
+          "name": "OpenUrl",
+          "returnType": "bool",
+          "signature": "bool OpenUrl(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 417
+        },
+        {
+          "name": "SetClipboardText",
+          "returnType": "bool",
+          "signature": "bool SetClipboardText(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 418
+        }
+      ]
+    },
+    {
+      "name": "Net",
+      "description": "Asynchronous HTTP requests, GBX track/replay downloads, and Replay Bridge status.",
+      "functions": [
+        {
+          "name": "GetAsync",
+          "returnType": "int",
+          "signature": "int GetAsync(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 720
+        },
+        {
+          "name": "DownloadTrackAsync",
+          "returnType": "int",
+          "signature": "int DownloadTrackAsync(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 721
+        },
+        {
+          "name": "DownloadReplayAsync",
+          "returnType": "int",
+          "signature": "int DownloadReplayAsync(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 722
+        },
+        {
+          "name": "GetTrackCachePath",
+          "returnType": "string",
+          "signature": "string GetTrackCachePath(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 723
+        },
+        {
+          "name": "GetReplayPath",
+          "returnType": "string",
+          "signature": "string GetReplayPath(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 724
+        },
+        {
+          "name": "GetReplayCachePath",
+          "returnType": "string",
+          "signature": "string GetReplayCachePath(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 725
+        },
+        {
+          "name": "IsDone",
+          "returnType": "bool",
+          "signature": "bool IsDone(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 726
+        },
+        {
+          "name": "GetStatus",
+          "returnType": "int",
+          "signature": "int GetStatus(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 727
+        },
+        {
+          "name": "GetBody",
+          "returnType": "string",
+          "signature": "string GetBody(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 728
+        },
+        {
+          "name": "GetError",
+          "returnType": "string",
+          "signature": "string GetError(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 729
+        },
+        {
+          "name": "Release",
+          "returnType": "void",
+          "signature": "void Release(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 730
+        },
+        {
+          "name": "UrlEncode",
+          "returnType": "string",
+          "signature": "string UrlEncode(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 731
+        },
+        {
+          "name": "BridgeIsRunning",
+          "returnType": "bool",
+          "signature": "bool BridgeIsRunning()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 732
+        },
+        {
+          "name": "BridgeIsConnected",
+          "returnType": "bool",
+          "signature": "bool BridgeIsConnected()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 733
+        },
+        {
+          "name": "BridgeGetToken",
+          "returnType": "string",
+          "signature": "string BridgeGetToken()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 734
+        },
+        {
+          "name": "BridgeGetTmxUser",
+          "returnType": "string",
+          "signature": "string BridgeGetTmxUser()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 735
+        },
+        {
+          "name": "BridgeGetPort",
+          "returnType": "int",
+          "signature": "int BridgeGetPort()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 736
+        },
+        {
+          "name": "BridgeQueueUpload",
+          "returnType": "int",
+          "signature": "int BridgeQueueUpload(int, const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 737
+        },
+        {
+          "name": "BridgeHasActiveJob",
+          "returnType": "bool",
+          "signature": "bool BridgeHasActiveJob()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 738
+        },
+        {
+          "name": "BridgeGetResultSeq",
+          "returnType": "int",
+          "signature": "int BridgeGetResultSeq()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 739
+        },
+        {
+          "name": "BridgeGetLastResultOk",
+          "returnType": "bool",
+          "signature": "bool BridgeGetLastResultOk()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 740
+        },
+        {
+          "name": "BridgeGetLastResultNeedsLogin",
+          "returnType": "bool",
+          "signature": "bool BridgeGetLastResultNeedsLogin()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 741
+        },
+        {
+          "name": "BridgeGetLastResultTrackId",
+          "returnType": "int",
+          "signature": "int BridgeGetLastResultTrackId()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 742
+        },
+        {
+          "name": "BridgeGetLastMessage",
+          "returnType": "string",
+          "signature": "string BridgeGetLastMessage()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 743
+        },
+        {
+          "name": "BridgeFindReplayPath",
+          "returnType": "string",
+          "signature": "string BridgeFindReplayPath(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 744
+        }
+      ]
+    },
+    {
+      "name": "Json",
+      "description": "Lightweight handle-based JSON parser for API responses (call Json::Release when done).",
+      "functions": [
+        {
+          "name": "Parse",
+          "returnType": "int",
+          "signature": "int Parse(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 748
+        },
+        {
+          "name": "Release",
+          "returnType": "void",
+          "signature": "void Release(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 749
+        },
+        {
+          "name": "GetArrayCount",
+          "returnType": "int",
+          "signature": "int GetArrayCount(int, const string &in = \"\")",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 750
+        },
+        {
+          "name": "GetString",
+          "returnType": "string",
+          "signature": "string GetString(int, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 751
+        },
+        {
+          "name": "GetInt",
+          "returnType": "int",
+          "signature": "int GetInt(int, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 752
+        },
+        {
+          "name": "GetBool",
+          "returnType": "bool",
+          "signature": "bool GetBool(int, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 753
+        },
+        {
+          "name": "GetArrayCount",
+          "returnType": "int",
+          "signature": "int GetArrayCount(const string &in, const string &in = \"\")",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 754
+        },
+        {
+          "name": "GetString",
+          "returnType": "string",
+          "signature": "string GetString(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 755
+        },
+        {
+          "name": "GetInt",
+          "returnType": "int",
+          "signature": "int GetInt(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 756
+        },
+        {
+          "name": "GetBool",
+          "returnType": "bool",
+          "signature": "bool GetBool(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_net.cpp",
+          "line": 757
+        }
+      ]
+    },
+    {
+      "name": "Time",
+      "description": "High-resolution millisecond timers and Unix timestamp formatting.",
+      "functions": [
+        {
+          "name": "get_Now",
+          "returnType": "uint64",
+          "signature": "uint64 get_Now() property",
+          "isProperty": true,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 403
+        },
+        {
+          "name": "get_Stamp",
+          "returnType": "int64",
+          "signature": "int64 get_Stamp() property",
+          "isProperty": true,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 404
+        },
+        {
+          "name": "FormatStamp",
+          "returnType": "string",
+          "signature": "string FormatStamp(int64)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 405
+        }
+      ]
+    },
+    {
+      "name": "Text",
+      "description": "TrackMania formatting-code utilities (e.g. stripping $fff/$o/$s color and style codes).",
+      "functions": [
+        {
+          "name": "StripFormatCodes",
+          "returnType": "string",
+          "signature": "string StripFormatCodes(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 423
+        },
+        {
+          "name": "FormatTimeMs",
+          "returnType": "string",
+          "signature": "string FormatTimeMs(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 424
+        },
+        {
+          "name": "FormatDurationSec",
+          "returnType": "string",
+          "signature": "string FormatDurationSec(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 425
+        }
+      ]
+    },
+    {
+      "name": "Shared",
+      "description": "Key-value store for sharing live data between plugins at runtime.",
+      "functions": [
+        {
+          "name": "Set",
+          "returnType": "void",
+          "signature": "void Set(const string &in, const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 430
+        },
+        {
+          "name": "Get",
+          "returnType": "string",
+          "signature": "string Get(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 431
+        },
+        {
+          "name": "Remove",
+          "returnType": "void",
+          "signature": "void Remove(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 432
+        },
+        {
+          "name": "ListKeys",
+          "returnType": "string",
+          "signature": "string ListKeys(const string &in = \"\")",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_core.cpp",
+          "line": 433
+        }
+      ]
+    },
+    {
+      "name": "Input",
+      "description": "Keyboard state polling for hotkeys and interactive tools.",
+      "functions": [
+        {
+          "name": "IsKeyDown",
+          "returnType": "bool",
+          "signature": "bool IsKeyDown(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 388
+        },
+        {
+          "name": "WasKeyPressed",
+          "returnType": "bool",
+          "signature": "bool WasKeyPressed(int)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 389
+        }
+      ]
+    },
+    {
+      "name": "Memory",
+      "description": "SEH-safe low-level memory inspection helpers (read-only/diagnostic use).",
+      "functions": [
+        {
+          "name": "GetModuleBase",
+          "returnType": "uint",
+          "signature": "uint GetModuleBase()",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 393
+        },
+        {
+          "name": "ReadUInt32",
+          "returnType": "uint",
+          "signature": "uint ReadUInt32(uint)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 394
+        },
+        {
+          "name": "ReadInt32",
+          "returnType": "int",
+          "signature": "int ReadInt32(uint)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 395
+        },
+        {
+          "name": "ReadFloat",
+          "returnType": "float",
+          "signature": "float ReadFloat(uint)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 396
+        },
+        {
+          "name": "ReadString",
+          "returnType": "string",
+          "signature": "string ReadString(uint)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 397
+        },
+        {
+          "name": "ReadWideString",
+          "returnType": "string",
+          "signature": "string ReadWideString(uint)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 398
+        },
+        {
+          "name": "FindPattern",
+          "returnType": "uint",
+          "signature": "uint FindPattern(const string &in)",
+          "isProperty": false,
+          "section": "",
+          "sourceFile": "bindings_game.cpp",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "name": "Global",
+      "description": "Built-in logging helpers available in every plugin without a namespace prefix.",
+      "functions": [
+        {
+          "name": "print",
+          "returnType": "void",
+          "signature": "void print(const string &in)",
+          "isProperty": false,
+          "section": "Global logging (matches Openplanet)",
+          "sourceFile": "bindings_core.cpp",
+          "line": 371
+        },
+        {
+          "name": "warn",
+          "returnType": "void",
+          "signature": "void warn(const string &in)",
+          "isProperty": false,
+          "section": "Global logging (matches Openplanet)",
+          "sourceFile": "bindings_core.cpp",
+          "line": 372
+        },
+        {
+          "name": "error",
+          "returnType": "void",
+          "signature": "void error(const string &in)",
+          "isProperty": false,
+          "section": "Global logging (matches Openplanet)",
+          "sourceFile": "bindings_core.cpp",
+          "line": 373
+        }
+      ]
+    }
+  ]
+}

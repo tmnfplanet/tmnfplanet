@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Docs &amp; API Reference | TMNFPlanet</title>
+  <meta name="description" content="Auto-generated AngelScript API reference, starter recipes, and VS Code autocomplete (as.predefined) for TMNFPlanet plugin authors." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TP</span>
+        <span>TMNFPlanet</span>
+        <span class="brand-tag" id="versionTag">v0.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="plugins.html">Plugins</a>
+        <a class="nav-link" href="api.html" aria-current="page">Docs &amp; API</a>
+        <a class="nav-link" href="index.html#install">Install Guide</a>
+        <a class="nav-link" id="navGithubLink" href="https://github.com/tmnfplanet/tmnfplanet" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-block-end: 1.5rem;">
+      <span class="hero-badge" id="apiStatsBadge">Auto-Generated AngelScript API</span>
+      <h1>TMNFPlanet <span class="accent">Docs &amp; API</span></h1>
+      <p class="hero-subtitle">
+        Everything you need to write AngelScript plugins for TrackMania Nations Forever. This reference and the VS Code autocomplete stubs are generated directly from the C++ bindings on every release.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="downloads/as.predefined" download="as.predefined">Download as.predefined (VS Code)</a>
+        <a class="btn btn-secondary" href="#api-reference">Browse API Reference</a>
+        <a class="btn btn-ghost" href="#recipes">Starter Recipes</a>
+        <a class="btn btn-ghost" id="submitPluginBtn" href="https://github.com/tmnfplanet/tmnfplanet/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">Submit a Plugin</a>
+      </div>
+    </section>
+
+    <section class="section" id="vscode-setup" aria-labelledby="vscode-heading" style="margin-block-start: 1.5rem;">
+      <div class="grid-2">
+        <article class="panel">
+          <h3 id="vscode-heading">VS Code Autocomplete (as.predefined)</h3>
+          <p style="margin-block-end: 0.75rem;">
+            Get full IntelliSense, parameter hints, and type checking while writing <code>.as</code> plugins:
+          </p>
+          <ol class="compact-list">
+            <li>Install the <strong>AngelScript Language Server</strong> extension in VS Code.</li>
+            <li>Download <code>as.predefined</code> above and place it in your plugin folder (or workspace root).</li>
+            <li>Open any <code>.as</code> file and start typing <code>Game::</code> or <code>UI::</code> for live autocomplete.</li>
+          </ol>
+        </article>
+
+        <article class="panel">
+          <h3>Plugin Folder &amp; Hot-Reload</h3>
+          <p style="margin-block-end: 0.75rem;">
+            Create a folder in <code>&lt;GameDir&gt;\TMNFPlanet\Plugins\MyPlugin\</code> containing <code>info.toml</code> and one or more <code>.as</code> files.
+          </p>
+          <p>
+            TMNFPlanet watches your plugin files while the game is running and automatically hot-reloads on save. Check <code>TMNFPlanet\TMNFPlanet.log</code> (or the <code>F3</code> Log Viewer) for compiler output.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="callbacks" aria-labelledby="callbacks-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="callbacks-heading">Lifecycle Callbacks &amp; Value Types</h2>
+          <p>Define any subset of these global functions in your plugin script. Standard AngelScript <code>string</code>, <code>array&lt;T&gt;</code>, <code>dictionary</code>, and math functions are also enabled.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>Plugin Callbacks</h3>
+          <div class="api-mini-list" id="callbacksList"></div>
+        </article>
+        <article class="panel">
+          <h3>Built-in Value Types</h3>
+          <div class="api-mini-list" id="typesList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="recipes" aria-labelledby="recipes-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="recipes-heading">Starter Recipes</h2>
+          <p>Copy-pasteable patterns used by the built-in TMNFPlanet plugins.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="panel code-card">
+          <h3>1. Movable HUD Widget (F4-Compatible)</h3>
+          <pre><code>void Render() {
+    bool edit = UI::IsHudEditMode();
+    if (!Game::IsInRace() &amp;&amp; !edit) return;
+
+    vec2 size(180, 48);
+    vec2 pos = UI::HudWidget("MySpeedHud", vec2(40, 40), size);
+    UI::DrawCard(pos, size, 0.82f, 8.0f);
+
+    string label = edit ? "342 km/h" : (int(Game::GetSpeedKmh()) + " km/h");
+    UI::DrawTextBold(vec2(pos.x + 14, pos.y + 12), label, vec4(1, 1, 1, 1), 20.0f);
+}</code></pre>
+        </article>
+
+        <article class="panel code-card">
+          <h3>2. Persistent Settings (IO::)</h3>
+          <pre><code>const string SETTINGS_PATH = "MyPlugin/settings.ini";
+bool g_enabled = true;
+
+void SaveSettings() {
+    IO::WriteText(SETTINGS_PATH, "enabled=" + (g_enabled ? "1" : "0") + "\n");
+}
+
+void Main() {
+    if (IO::FileExists(SETTINGS_PATH)) {
+        string txt = IO::ReadText(SETTINGS_PATH);
+        g_enabled = txt.findFirst("enabled=0") &lt; 0;
+    }
+}</code></pre>
+        </article>
+
+        <article class="panel code-card">
+          <h3>3. Async HTTP + JSON (Net:: &amp; Json::)</h3>
+          <pre><code>int g_reqId = -1;
+
+void FetchData() {
+    g_reqId = Net::HttpGetAsync("https://tmnf.exchange/api/tracks?id=12345");
+}
+
+void Update(float dt) {
+    if (g_reqId &lt; 0 || !Net::IsDone(g_reqId)) return;
+    string body = Net::GetBody(g_reqId);
+    Net::Release(g_reqId);
+    g_reqId = -1;
+
+    int j = Json::Parse(body);
+    if (j &gt;= 0) {
+        print("Parsed JSON root handle: " + j);
+        Json::Release(j);
+    }
+}</code></pre>
+        </article>
+
+        <article class="panel code-card">
+          <h3>4. F3 Menu &amp; Window (RenderMenu / RenderInterface)</h3>
+          <pre><code>bool g_showWindow = false;
+
+void RenderMenu() {
+    if (UI::MenuItem("My Plugin Settings", "", g_showWindow)) {
+        g_showWindow = !g_showWindow;
+    }
+}
+
+void RenderInterface() {
+    if (!g_showWindow) return;
+    if (UI::Begin("My Plugin", g_showWindow)) {
+        UI::Text("Current Map: " + Text::StripFormatCodes(Game::GetMapName()));
+    }
+    UI::End();
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="api-reference" aria-labelledby="api-ref-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="api-ref-heading">Full API Reference</h2>
+          <p>Search across all registered AngelScript namespaces and signatures. Click Copy on any signature to copy it to your clipboard.</p>
+        </div>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="search-wrap">
+          <label for="apiSearch" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);">Search API functions</label>
+          <input id="apiSearch" class="search-input" type="search" placeholder="Search functions, namespaces, or types (e.g. HudWidget, GetSpeed, Json, HttpGet)..." autocomplete="off" />
+        </div>
+        <div class="filter-pills" id="namespaceFilters" role="group" aria-label="Filter by namespace"></div>
+      </div>
+
+      <p class="status-note" id="apiResultCount" style="margin-block-end: 1rem;"></p>
+      <div id="apiReferenceList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>TMNFPlanet for TrackMania Nations Forever</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="plugins.html">Plugins Directory</a>
+        <a href="downloads/as.predefined" download="as.predefined">as.predefined</a>
+        <a id="footerGithubLink" href="https://github.com/tmnfplanet/tmnfplanet" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="api.js"></script>
+</body>
+</html>

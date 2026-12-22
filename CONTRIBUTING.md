@@ -2,6 +2,9 @@
 
 Community plugins are welcome! Once a plugin is merged into `plugins/`, GitHub Actions automatically packages it and publishes it to the [TMNFPlanet Plugins Directory](https://tmnfplanet.github.io/tmnfplanet/plugins.html).
 
+- **Full API Reference & Starter Recipes**: https://tmnfplanet.github.io/tmnfplanet/api.html
+- **VS Code Autocomplete (`as.predefined`)**: https://tmnfplanet.github.io/tmnfplanet/downloads/as.predefined
+
 ## Two Ways to Submit a Plugin
 
 1. **Pull Request (Fastest):** Fork this repository, add your plugin under `plugins/<YourPluginId>/`, and open a Pull Request. Automated checks will validate your `info.toml` and files.

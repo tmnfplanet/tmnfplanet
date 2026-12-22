@@ -6,7 +6,9 @@ on:
     paths:
       - "docs/**"
       - "plugins/**"
+      - "src/scripting/bindings_*.cpp"
       - "scripts/package_plugins.py"
+      - "scripts/generate_api_docs.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -30,6 +32,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Package public plugins for website
         run: python3 scripts/package_plugins.py
+      - name: Generate AngelScript API reference and as.predefined
+        run: python3 scripts/generate_api_docs.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
