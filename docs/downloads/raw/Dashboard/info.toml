@@ -1,0 +1,6 @@
+[meta]
+name = "Dashboard"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "All-in-one driving Dashboard with live input display (gas, brake, steering) and integrated Speedometer (speed, gear, RPM, turbo)."

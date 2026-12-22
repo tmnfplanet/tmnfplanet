@@ -1,0 +1,6 @@
+[meta]
+name = "Map Info"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Displays current map details, checkpoints, laps, PB vs Author gap, and live tmnf.exchange metadata (difficulty, awards, WR)."

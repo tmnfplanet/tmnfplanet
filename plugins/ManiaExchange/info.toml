@@ -1,0 +1,6 @@
+[meta]
+name = "ManiaExchange (TMX)"
+author = "TMNFPlanet"
+category = "Maps"
+version = "0.1.0"
+description = "Browse, search, and download TrackMania Nations Forever tracks directly from tmnf.exchange into your local Challenges folder."

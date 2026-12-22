@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>TMNFPlanet | AngelScript Modding &amp; Plugin Platform for TMNF</title>
+  <meta name="description" content="Download TMNFPlanet and choose from community HUD, replay, leaderboard, and ManiaExchange plugins for TrackMania Nations Forever." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TP</span>
+        <span>TMNFPlanet</span>
+        <span class="brand-tag" id="versionTag">v0.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="plugins.html">Plugins</a>
+        <a class="nav-link" href="#install">Install Guide</a>
+        <a class="nav-link" id="navGithubLink" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">TrackMania Nations Forever (2.11.26 &amp; TMLoader 2.12.0)</span>
+      <h1>Modern <span class="accent">AngelScript Plugins</span> &amp; Overlay for TMNF</h1>
+      <p class="hero-subtitle">
+        TMNFPlanet is a drop-in Direct3D 9 overlay and AngelScript plugin runtime for TrackMania Nations Forever.
+        Install the core DLL once, then pick only the HUDs, stats, ghost tools, and TMX plugins you want.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="downloadFullBtn" href="#downloads">Download TMNFPlanet (Full Bundle)</a>
+        <a class="btn btn-secondary" href="plugins.html">Browse &amp; Pick Plugins</a>
+        <a class="btn btn-ghost" id="releasesLinkBtn" href="#downloads">All Releases</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="features-heading">Built for TrackMania Nations Forever</h2>
+          <p>Lightweight 32-bit proxy DLL with zero external runtime dependencies and live plugin hot-reload.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>F3 Overlay &amp; F4 HUD Locator</h3>
+          <p>Toggle the Dear ImGui overlay with <code>F3</code> to manage plugins, inspect logs, or run scripts. Press <code>F4</code> anytime to drag and reposition every HUD widget.</p>
+        </article>
+        <article class="panel">
+          <h3>Steam &amp; Competition Patch Ready</h3>
+          <p>Supports both stock Steam <code>TmForever.exe</code> (2.11.26) and TMLoader <code>2.12.0</code> / <code>2.12.0-compat</code> while sharing one config and plugins directory.</p>
+        </article>
+        <article class="panel">
+          <h3>Vanilla Physics Integrity</h3>
+          <p>Read-only telemetry and HUD plugins never alter vehicle physics, inputs, or game speed. Safe for hunting medals, PBs, and uploading replays to tmnf.exchange.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="downloads" aria-labelledby="downloads-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="downloads-heading">Download TMNFPlanet</h2>
+          <p>Choose the Full Bundle to get started immediately, or grab Core only and build a custom plugin pack.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="panel download-card">
+          <div>
+            <h3>TMNFPlanet Full Bundle</h3>
+            <div class="meta-line">
+              <span class="badge">Recommended</span>
+              <span id="fullBundleMeta">dinput8.dll + all 14 public plugins + TMX Replay Bridge</span>
+            </div>
+          </div>
+          <p>Includes the 32-bit <code>dinput8.dll</code> proxy loader, every public HUD and utility plugin pre-configured, and the optional Chrome/Edge TMX Replay Bridge extension.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" id="cardFullDownload" href="#">Download Full Bundle (.zip)</a>
+          </div>
+        </article>
+
+        <article class="panel download-card">
+          <div>
+            <h3>TMNFPlanet Core Only</h3>
+            <div class="meta-line">
+              <span class="badge maps">Minimal</span>
+              <span>dinput8.dll + Replay Bridge (no plugins)</span>
+            </div>
+          </div>
+          <p>Just the TMNFPlanet overlay and AngelScript engine. Pair this with the Plugins page to pick and download only the exact plugins you want.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary" id="cardCoreDownload" href="#">Download Core (.zip)</a>
+            <a class="btn btn-ghost" href="plugins.html">Pick Plugins</a>
+          </div>
+        </article>
+      </div>
+      <p class="status-note" id="releaseStatusNote" style="margin-block-start: 0.85rem;"></p>
+    </section>
+
+    <section class="section" aria-labelledby="featured-plugins-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="featured-plugins-heading">Popular Plugins</h2>
+          <p>Every plugin is open-source AngelScript. Download individually or bundle your favorites on the Plugins page.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="plugins.html">View All Plugins</a>
+      </div>
+      <div class="plugins-grid" id="featuredPluginsGrid"></div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="install-heading">Installation Guide</h2>
+          <p>Takes less than a minute. No installer or registry edits required.</p>
+        </div>
+      </div>
+      <ol class="steps-list">
+        <li>
+          <div>
+            <strong>Extract <code>dinput8.dll</code> into your TMNF folder</strong><br />
+            Place <code>dinput8.dll</code> next to <code>TmForever.exe</code> (typically <code>C:\Program Files (x86)\Steam\steamapps\common\TrackMania Nations Forever</code>).
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Using TMLoader / Competition Patch (2.12.0)?</strong><br />
+            Also copy <code>dinput8.dll</code> into <code>%LOCALAPPDATA%\TMLoader\database\TmForever\products\TmForever\2.12.0*\</code>. Your <code>TMNFPlanet\Plugins</code> folder stays in the main TMNF directory.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Add your chosen plugins</strong><br />
+            Extract downloaded plugin folders into <code>&lt;GameDir&gt;\TMNFPlanet\Plugins\</code> (each plugin has its own folder with <code>info.toml</code> and <code>.as</code> scripts).
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Launch TrackMania Nations Forever</strong><br />
+            Press <code>F3</code> to toggle the TMNFPlanet menu bar and Plugin Manager, or <code>F4</code> to drag HUD widgets wherever you like.
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>TMNFPlanet for TrackMania Nations Forever</span>
+      <div class="footer-links">
+        <a href="plugins.html">Plugins Directory</a>
+        <a id="footerGithubLink" href="https://github.com" target="_blank" rel="noopener">Source on GitHub</a>
+        <a id="footerReleasesLink" href="https://github.com" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

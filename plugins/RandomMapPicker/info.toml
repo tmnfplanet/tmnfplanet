@@ -1,0 +1,6 @@
+[meta]
+name = "MX Random Map Picker"
+author = "TMNFPlanet"
+category = "Maps"
+version = "0.1.0"
+description = "Pick and download random TMNF Exchange maps with built-in Random Map Challenge (RMC) and Random Map Survival (RMS) timers and medal tracking."

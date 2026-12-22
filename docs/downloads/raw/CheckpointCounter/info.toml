@@ -1,0 +1,6 @@
+[meta]
+name = "Checkpoint Counter"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "HUD displaying current checkpoint progress during a race."

@@ -1,0 +1,6 @@
+[meta]
+name = "Speedslide & Slip Telemetry"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Displays real-time slip angle, lateral speed, sliding state, and an optimal Stadium speedslide overlap gauge."

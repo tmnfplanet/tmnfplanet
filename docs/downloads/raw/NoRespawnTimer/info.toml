@@ -1,0 +1,6 @@
+[meta]
+name = "No-Respawn Timer"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Calculates and displays your hypothetical run time without checkpoint respawns, time lost, and hypothetical medal on finish."

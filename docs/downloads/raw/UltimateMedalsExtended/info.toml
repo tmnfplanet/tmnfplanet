@@ -1,0 +1,6 @@
+[meta]
+name = "Ultimate Medals Extended"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Extensible medals HUD showing Author, Gold, Silver, Bronze, PB, Session Best, Previous Run, Auto medals, and custom/plugin-registered medals with deltas."

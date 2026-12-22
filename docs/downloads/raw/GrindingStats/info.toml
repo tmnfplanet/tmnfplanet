@@ -1,0 +1,6 @@
+[meta]
+name = "Grinding Stats"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Tracks session and all-time per-map grinding statistics (time played, resets, finishes, respawns) saved across sessions."

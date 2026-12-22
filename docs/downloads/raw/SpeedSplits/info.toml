@@ -1,0 +1,6 @@
+[meta]
+name = "Speed Splits"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Displays checkpoint speed differences (+/- km/h) compared against your PB or best checkpoint speeds."

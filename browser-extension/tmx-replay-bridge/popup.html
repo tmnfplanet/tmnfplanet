@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TMNFPlanet Replay Bridge</title>
+  <style>
+    body {
+      width: 330px;
+      margin: 0;
+      padding: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      background: #0d121b;
+      color: #e6eef9;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 10px 0;
+      color: #5cd4ff;
+      font-weight: 600;
+    }
+    .card {
+      background: #141c29;
+      border: 1px solid #24344d;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .row:last-child {
+      margin-bottom: 0;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .ok { background: #143d27; color: #4ff093; }
+    .warn { background: #3f2d12; color: #ffbe4d; }
+    .err { background: #42181c; color: #ff7b86; }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #9cb2cc;
+      margin-bottom: 4px;
+    }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 8px;
+      border-radius: 4px;
+      border: 1px solid #2f4566;
+      background: #0b1018;
+      color: #e6eef9;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 4px;
+      background: #1f6feb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button:hover { background: #388bfd; }
+    button.secondary {
+      background: #233248;
+      color: #d0dff2;
+    }
+    button.secondary:hover { background: #2f4463; }
+    .status-box {
+      font-size: 12px;
+      color: #a9bfd8;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .note {
+      font-size: 11px;
+      color: #7c93b0;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <h1>TMNFPlanet Replay Bridge</h1>
+
+  <div class="card">
+    <div class="row">
+      <span>TMNF Game Bridge</span>
+      <span id="gameBadge" class="badge warn">Waiting...</span>
+    </div>
+    <div class="row">
+      <span>tmnf.exchange Session</span>
+      <span id="tmxBadge" class="badge warn">Checking...</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="toggle-row">
+      <input type="checkbox" id="enabledChk" />
+      <span>Enable Replay Bridge (127.0.0.1:27182)</span>
+    </label>
+    <label for="tokenInput">Pairing Token (from Leaderboard plugin)</label>
+    <input type="text" id="tokenInput" placeholder="Paste 32-character pairing token..." autocomplete="off" />
+    <div class="btn-row">
+      <button id="saveBtn">Save &amp; Connect</button>
+      <button id="loginBtn" class="secondary">Open TMNF-X</button>
+    </div>
+    <div class="note">
+      Uses your existing browser login on tmnf.exchange. Your password is never entered or stored here.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="status-box" id="statusText">Checking status...</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

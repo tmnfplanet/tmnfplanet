@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "TMNFPlanet Replay Bridge",
+  "version": "1.0.0",
+  "description": "Secure localhost bridge to upload TMNF replays from TMNFPlanet to tmnf.exchange using your active browser session.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://tmnf.exchange/*",
+    "http://127.0.0.1:27182/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TMNFPlanet Replay Bridge"
+  }
+}

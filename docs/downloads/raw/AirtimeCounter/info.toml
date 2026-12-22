@@ -1,0 +1,6 @@
+[meta]
+name = "Airtime & Wheel Contact"
+author = "TMNFPlanet"
+category = "HUD"
+version = "0.1.0"
+description = "Tracks live airtime, last jump duration, total run airtime, and displays a real-time 4-wheel contact and slip indicator."

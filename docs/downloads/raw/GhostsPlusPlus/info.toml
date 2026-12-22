@@ -1,0 +1,6 @@
+[meta]
+name = "Ghosts++"
+author = "TMNFPlanet"
+category = "Replays"
+version = "0.2.0"
+description = "TM2020-style ghost scrubber with stutterless pause, slow-mo/fast-forward, timeline scrubbing, camera switching, synced multi-ghost playback, and local replay loading."

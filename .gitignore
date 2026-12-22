@@ -1,0 +1,24 @@
+# Build outputs & release archives
+build/
+dist/
+out/
+*.dll
+*.exe
+*.pdb
+*.obj
+*.lib
+*.exp
+*.ilk
+*.log
+
+# Private / non-public plugins
+plugins/FlyingRespawns/
+plugins/RunRewind/
+
+# IDE & OS files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+name = "Leaderboard"
+author = "TMNFPlanet"
+version = "1.0.0"
+category = "Records"
+description = "Shows the tmnf.exchange leaderboard for the current map and lets you toggle ghosts to play against or watch replays."

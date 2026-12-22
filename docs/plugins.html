@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Plugins | TMNFPlanet</title>
+  <meta name="description" content="Browse, search, and download individual TMNFPlanet plugins or build a custom plugin pack for TrackMania Nations Forever." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TP</span>
+        <span>TMNFPlanet</span>
+        <span class="brand-tag" id="versionTag">v0.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="plugins.html" aria-current="page">Plugins</a>
+        <a class="nav-link" href="index.html#install">Install Guide</a>
+        <a class="nav-link" id="navGithubLink" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-block-end: 1.5rem;">
+      <span class="hero-badge" id="pluginCountBadge">Public Plugin Catalog</span>
+      <h1>Choose Your <span class="accent">TMNFPlanet Plugins</span></h1>
+      <p class="hero-subtitle">
+        Download individual plugins or check the ones you want to build a custom <code>.zip</code> pack ready to extract into your TMNF folder.
+      </p>
+    </section>
+
+    <div class="toolbar" role="search">
+      <div class="search-wrap">
+        <label for="pluginSearch" class="sr-only" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);">Search plugins</label>
+        <input id="pluginSearch" class="search-input" type="search" placeholder="Search plugins by name, category, or feature..." autocomplete="off" />
+      </div>
+      <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+    </div>
+
+    <div class="selection-bar" aria-live="polite">
+      <div class="selection-info" id="selectionStatus">
+        Select plugins to create a custom bundle, or download all plugins at once.
+      </div>
+      <div class="selection-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="selectAllBtn">Select Visible</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearSelectionBtn" disabled>Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="downloadSelectedBtn" disabled>Download Selected (.zip)</button>
+        <a class="btn btn-secondary btn-sm" id="downloadAllPluginsBtn" href="downloads/TMNFPlanet-AllPlugins.zip" download>Download All Plugins</a>
+      </div>
+    </div>
+
+    <div class="plugins-grid" id="pluginsGrid" aria-live="polite"></div>
+
+    <section class="section" aria-labelledby="plugin-install-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="plugin-install-heading">How to Install Plugins</h2>
+          <p>Already have TMNFPlanet Core installed? Adding new plugins takes seconds.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <p>
+          <strong>Single plugin (.zip):</strong> Extract the folder inside the zip into <code>&lt;GameDir&gt;\TMNFPlanet\Plugins\</code>.<br /><br />
+          <strong>Custom bundle or All Plugins (.zip):</strong> Extract directly into your <code>TrackMania Nations Forever</code> game folder (it already contains the <code>TMNFPlanet\Plugins\...</code> path). TMNFPlanet automatically detects and loads plugins on launch, or you can click <strong>TMNFPlanet &gt; Reload All Plugins</strong> in-game.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>TMNFPlanet for TrackMania Nations Forever</span>
+      <div class="footer-links">
+        <a href="index.html">Home &amp; Core Download</a>
+        <a id="footerGithubLink" href="https://github.com" target="_blank" rel="noopener">Source on GitHub</a>
+        <a id="footerReleasesLink" href="https://github.com" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
