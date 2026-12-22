@@ -25,6 +25,106 @@
 
 namespace op {
 
+namespace {
+
+// Resets D3D9 fixed-function, rasterizer, texture-stage, sampler, and stream states that
+// ImGui_ImplDX9_SetupRenderState does not touch. During TMNF's post-race replay / finish
+// camera, TMNF draws no 2D UI pass before Present(), leaving 3D / post-processing states
+// active (e.g. texture transforms, texcoord generation, clip planes, color write masks,
+// multisample masks, or offscreen render targets).
+void SanitizeD3D9StateForOverlay(IDirect3DDevice9* device) {
+    device->SetPixelShader(nullptr);
+    device->SetVertexShader(nullptr);
+    device->SetVertexDeclaration(nullptr);
+    device->SetNPatchMode(0.0f);
+
+    device->SetStreamSourceFreq(0, 1);
+    for (UINT stream = 1; stream < 4; ++stream) {
+        device->SetStreamSource(stream, nullptr, 0, 0);
+        device->SetStreamSourceFreq(stream, 1);
+    }
+
+    // Output merger & color-write states not reset by ImGui_ImplDX9_SetupRenderState
+    const DWORD kAllColorChannels =
+        D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN |
+        D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA;
+    device->SetRenderState(D3DRS_COLORWRITEENABLE, kAllColorChannels);
+    device->SetRenderState(D3DRS_COLORWRITEENABLE1, kAllColorChannels);
+    device->SetRenderState(D3DRS_COLORWRITEENABLE2, kAllColorChannels);
+    device->SetRenderState(D3DRS_COLORWRITEENABLE3, kAllColorChannels);
+    device->SetRenderState(D3DRS_SRGBWRITEENABLE, FALSE);
+    device->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
+    device->SetRenderState(D3DRS_TWOSIDEDSTENCILMODE, FALSE);
+
+    // Clipping, vertex blending, point sprites, material/vertex color sources, fog modes
+    device->SetRenderState(D3DRS_CLIPPLANEENABLE, 0);
+    device->SetRenderState(D3DRS_VERTEXBLEND, D3DVBF_DISABLE);
+    device->SetRenderState(D3DRS_INDEXEDVERTEXBLENDENABLE, FALSE);
+    device->SetRenderState(D3DRS_TWEENFACTOR, 0);
+    device->SetRenderState(D3DRS_POINTSPRITEENABLE, FALSE);
+    device->SetRenderState(D3DRS_POINTSCALEENABLE, FALSE);
+    device->SetRenderState(D3DRS_COLORVERTEX, TRUE);
+    device->SetRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_COLOR1);
+    device->SetRenderState(D3DRS_SPECULARMATERIALSOURCE, D3DMCS_COLOR2);
+    device->SetRenderState(D3DRS_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL);
+    device->SetRenderState(D3DRS_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL);
+    device->SetRenderState(D3DRS_NORMALIZENORMALS, FALSE);
+    device->SetRenderState(D3DRS_FOGVERTEXMODE, D3DFOG_NONE);
+    device->SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_NONE);
+
+    // Rasterizer, multisample mask, depth bias, and tessellation states
+    device->SetRenderState(D3DRS_LASTPIXEL, TRUE);
+    device->SetRenderState(D3DRS_DITHERENABLE, FALSE);
+    device->SetRenderState(D3DRS_MULTISAMPLEANTIALIAS, FALSE);
+    device->SetRenderState(D3DRS_MULTISAMPLEMASK, 0xFFFFFFFFu);
+    device->SetRenderState(D3DRS_ANTIALIASEDLINEENABLE, FALSE);
+    device->SetRenderState(D3DRS_DEPTHBIAS, 0);
+    device->SetRenderState(D3DRS_SLOPESCALEDEPTHBIAS, 0);
+    device->SetRenderState(D3DRS_ENABLEADAPTIVETESSELLATION, FALSE);
+    device->SetRenderState(D3DRS_PATCHEDGESTYLE, D3DPATCHEDGE_DISCRETE);
+
+    // Disable texture coordinate wrapping across stages 0..7
+    for (DWORD rs = D3DRS_WRAP0; rs <= D3DRS_WRAP7; ++rs) {
+        device->SetRenderState(static_cast<D3DRENDERSTATETYPE>(rs), 0);
+    }
+
+    // Stage 0 texture coordinate generation, transform, and destination register
+    device->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
+    device->SetTextureStageState(0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
+    device->SetTextureStageState(0, D3DTSS_RESULTARG, D3DTA_CURRENT);
+    device->SetTextureStageState(0, D3DTSS_COLORARG0, D3DTA_CURRENT);
+    device->SetTextureStageState(0, D3DTSS_ALPHAARG0, D3DTA_CURRENT);
+
+    // Sampler 0 mip, wrap, anisotropy, and sRGB states
+    device->SetSamplerState(0, D3DSAMP_ADDRESSW, D3DTADDRESS_CLAMP);
+    device->SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
+    device->SetSamplerState(0, D3DSAMP_MIPMAPLODBIAS, 0);
+    device->SetSamplerState(0, D3DSAMP_MAXMIPLEVEL, 0);
+    device->SetSamplerState(0, D3DSAMP_MAXANISOTROPY, 1);
+    device->SetSamplerState(0, D3DSAMP_SRGBTEXTURE, FALSE);
+    device->SetSamplerState(0, D3DSAMP_ELEMENTINDEX, 0);
+
+    // Unbind and disable secondary texture stages 1..7
+    for (DWORD stage = 1; stage < 8; ++stage) {
+        device->SetTexture(stage, nullptr);
+        device->SetTextureStageState(stage, D3DTSS_COLOROP, D3DTOP_DISABLE);
+        device->SetTextureStageState(stage, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+        device->SetTextureStageState(stage, D3DTSS_TEXCOORDINDEX, stage);
+        device->SetTextureStageState(stage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
+        device->SetTextureStageState(stage, D3DTSS_RESULTARG, D3DTA_CURRENT);
+    }
+
+    static constexpr D3DMATRIX kIdentity = { { {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    } } };
+    device->SetTransform(D3DTS_TEXTURE0, &kIdentity);
+}
+
+} // namespace
+
 Overlay& Overlay::Instance() {
     static Overlay instance;
     return instance;
@@ -448,16 +548,87 @@ void Overlay::RenderFrame(void* d3dDevice, void* gameHwnd) {
             stateBlock->Capture();
         }
 
+        // Save states not covered (or inconsistently restored) by D3DSBT_ALL:
+        // render targets, depth-stencil surface, texture transform, N-patch mode, vertex decl.
+        IDirect3DSurface9* prevRT[4] = { nullptr, nullptr, nullptr, nullptr };
+        for (DWORD i = 0; i < 4; ++i) {
+            if (FAILED(device->GetRenderTarget(i, &prevRT[i]))) {
+                prevRT[i] = nullptr;
+            }
+        }
+        IDirect3DSurface9* prevDS = nullptr;
+        if (FAILED(device->GetDepthStencilSurface(&prevDS))) {
+            prevDS = nullptr;
+        }
+        IDirect3DVertexDeclaration9* prevDecl = nullptr;
+        if (FAILED(device->GetVertexDeclaration(&prevDecl))) {
+            prevDecl = nullptr;
+        }
+        D3DMATRIX prevTex0{};
+        const bool hasPrevTex0 = SUCCEEDED(device->GetTransform(D3DTS_TEXTURE0, &prevTex0));
+        const float prevNPatch = device->GetNPatchMode();
+
+        // Always render the overlay onto swap chain backbuffer 0 with MRTs and depth unbound.
+        // Without this, when TMNF draws no 2D UI before Present() (such as the post-race
+        // finish replay camera), ImGui can draw into a leftover offscreen post-process target.
+        IDirect3DSurface9* backBuffer = nullptr;
+        bool switchedRT0 = false;
+        if (SUCCEEDED(device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &backBuffer)) && backBuffer) {
+            if (backBuffer != prevRT[0]) {
+                if (SUCCEEDED(device->SetRenderTarget(0, backBuffer))) {
+                    switchedRT0 = true;
+                }
+            }
+        }
+        for (DWORD i = 1; i < 4; ++i) {
+            if (prevRT[i]) {
+                device->SetRenderTarget(i, nullptr);
+            }
+        }
+        if (prevDS) {
+            device->SetDepthStencilSurface(nullptr);
+        }
+
+        SanitizeD3D9StateForOverlay(device);
+
         if (SUCCEEDED(device->BeginScene())) {
             ImGui::Render();
             ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
             device->EndScene();
         }
 
+        // Restore render targets and depth-stencil BEFORE applying the state block, because
+        // SetRenderTarget resets the viewport to the full dimensions of the newly bound target.
+        if (switchedRT0 && prevRT[0]) {
+            device->SetRenderTarget(0, prevRT[0]);
+        }
+        for (DWORD i = 1; i < 4; ++i) {
+            if (prevRT[i]) {
+                device->SetRenderTarget(i, prevRT[i]);
+            }
+        }
+        if (prevDS) {
+            device->SetDepthStencilSurface(prevDS);
+        }
+
         if (stateBlock) {
             stateBlock->Apply();
             stateBlock->Release();
         }
+        if (prevDecl) {
+            device->SetVertexDeclaration(prevDecl);
+            prevDecl->Release();
+        }
+        if (hasPrevTex0) {
+            device->SetTransform(D3DTS_TEXTURE0, &prevTex0);
+        }
+        device->SetNPatchMode(prevNPatch);
+
+        if (backBuffer) backBuffer->Release();
+        for (DWORD i = 0; i < 4; ++i) {
+            if (prevRT[i]) prevRT[i]->Release();
+        }
+        if (prevDS) prevDS->Release();
     }
 }
 
