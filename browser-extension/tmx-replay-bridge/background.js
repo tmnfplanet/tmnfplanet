@@ -42,9 +42,33 @@ async function saveStatus(patch) {
   await chrome.storage.local.set(patch);
 }
 
+function isGenericTmxLabel(name) {
+  const low = (name || "").trim().toLowerCase();
+  return !low || low === "profile" || low === "my profile" || low === "account" ||
+    low === "settings" || low === "sign in" || low === "login" || low === "frontpage";
+}
+
+async function fetchTmxUsernameById(uid) {
+  try {
+    const apiResp = await fetch(`${TMX_BASE}/api/users?id=${encodeURIComponent(uid)}&fields=UserId,Name`, {
+      cache: "no-store"
+    });
+    if (apiResp.ok) {
+      const data = await apiResp.json();
+      const name = data && Array.isArray(data.Results) && data.Results[0] && data.Results[0].Name
+        ? String(data.Results[0].Name).trim()
+        : "";
+      if (!isGenericTmxLabel(name)) {
+        return name;
+      }
+    }
+  } catch (_) {}
+  return "";
+}
+
 async function checkTmxSession(force = false) {
   const now = Date.now();
-  if (!force && now - lastTmxCheckAt < 30000) {
+  if (!force && now - lastTmxCheckAt < 30000 && cachedTmxUser && !isGenericTmxLabel(cachedTmxUser)) {
     return { loggedIn: cachedTmxLoggedIn, user: cachedTmxUser };
   }
   lastTmxCheckAt = now;
@@ -53,12 +77,10 @@ async function checkTmxSession(force = false) {
     const html = await resp.text();
     const uidMatch = html.match(/data-userid="(\d+)"/i);
     if (uidMatch && uidMatch[1]) {
+      const uid = uidMatch[1];
       cachedTmxLoggedIn = true;
-      // Try to read username from profile link in navbar
-      const userMatch =
-        html.match(/href="\/user\/profile\/\d+"[^>]*>([^<]+)</i) ||
-        html.match(/class="[^"]*snackbar-user[^"]*"[^>]*>[\s\S]*?<span[^>]*>([^<]+)</i);
-      cachedTmxUser = userMatch ? stripTags(userMatch[1]) : `TMX User #${uidMatch[1]}`;
+      const resolved = await fetchTmxUsernameById(uid);
+      cachedTmxUser = resolved || `TMX User #${uid}`;
     } else {
       cachedTmxLoggedIn = false;
       cachedTmxUser = "";
@@ -535,8 +557,12 @@ async function pollOnce() {
 
   const token = cfg.token.trim();
   const headers = { "X-Bridge-Token": token };
-  if (cachedTmxUser) {
-    headers["X-Tmx-User"] = cachedTmxUser;
+  const storedValidUser = (cfg.tmxLoggedIn && cfg.tmxUser && !isGenericTmxLabel(cfg.tmxUser) && !/^tmx user #/i.test(cfg.tmxUser))
+    ? cfg.tmxUser
+    : "";
+  const effectiveTmxUser = (cachedTmxUser && !isGenericTmxLabel(cachedTmxUser)) ? cachedTmxUser : storedValidUser;
+  if (effectiveTmxUser) {
+    headers["X-Tmx-User"] = effectiveTmxUser;
   }
 
   try {
@@ -561,6 +587,8 @@ async function pollOnce() {
     if (!lastGameConnected) {
       lastGameConnected = true;
       await saveStatus({ gameConnected: true });
+      checkTmxSession(true);
+    } else if (!cachedTmxUser || isGenericTmxLabel(cachedTmxUser)) {
       checkTmxSession(false);
     }
     if (data && data.job && data.job.id) {
