@@ -241,9 +241,7 @@ void Update(float dt) {
     } else if (rs == 1) {
         g_sawRunning = true;
         g_loggedThisFinish = false;
-        if (g_knownPbMs <= 0 && curBest > 0) {
-            g_knownPbMs = curBest;
-        }
+        g_knownPbMs = curBest;
     } else if (rs == 2 && g_sawRunning && !g_loggedThisFinish) {
         g_loggedThisFinish = true;
         g_sawRunning = false;

@@ -87,8 +87,18 @@ int g_lastBridgeSeq = 0;
 float g_postUploadRefreshTimer = 0.0f;
 int g_prevPbForUpload = 0;
 bool g_sawRunningForUpload = false;
-float g_pendingAutoUploadTimer = 0.0f;
-int g_pendingAutoUploadPbMs = 0;
+bool g_finishAwaitPb = false;
+float g_finishAwaitTimer = 0.0f;
+int g_finishRaceTimeMs = 0;
+bool g_pendingUploadActive = false;
+int g_pendingUploadTrackId = 0;
+string g_pendingUploadUid = "";
+string g_pendingUploadMapName = "";
+int g_pendingUploadPbMs = 0;
+float g_pendingUploadElapsed = 0.0f;
+bool g_pendingUploadLeftFinish = false;
+float g_pendingUploadPostLeaveTimer = 0.0f;
+float g_pendingUploadRetryTimer = 0.0f;
 int g_lastUploadedPbMs = 0;
 
 string GetLocalPlayerDisplayName() {
@@ -571,8 +581,9 @@ void Update(float dt) {
         g_savedGhosts.resize(0);
         g_prevPbForUpload = Game::GetBestTime();
         g_sawRunningForUpload = false;
-        g_pendingAutoUploadTimer = 0.0f;
-        g_pendingAutoUploadPbMs = 0;
+        g_finishAwaitPb = false;
+        g_finishAwaitTimer = 0.0f;
+        g_finishRaceTimeMs = 0;
         g_lastUploadedPbMs = 0;
         StartMapLookup();
     } else if (rawMap == "" && g_lastMapKey != "") {
@@ -917,34 +928,87 @@ void Update(float dt) {
         int curPb = Game::GetBestTime();
         if (rs == 1) {
             g_sawRunningForUpload = true;
-            if (g_prevPbForUpload <= 0 && curPb > 0) {
-                g_prevPbForUpload = curPb;
-            }
+            g_finishAwaitPb = false;
+            g_finishAwaitTimer = 0.0f;
+            // Always sync baseline PB while driving so a stale PB from the previous map
+            // on map-load never blocks a first finish on a new map.
+            g_prevPbForUpload = curPb;
         } else if (rs == 2 && g_sawRunningForUpload) {
             g_sawRunningForUpload = false;
-            if (!Game::IsRunInvalidForFinish() && curPb > 0 &&
-                (g_prevPbForUpload <= 0 || curPb < g_prevPbForUpload)) {
-                g_prevPbForUpload = curPb;
-                if (g_autoUploadPb && g_trackId > 0 && Net::BridgeIsConnected() && curPb != g_lastUploadedPbMs) {
-                    // Wait 1.2s for TMNF to flush Replays/Autosaves/.Replay.gbx to disk
-                    g_pendingAutoUploadTimer = 1.2f;
-                    g_pendingAutoUploadPbMs = curPb;
+            g_finishAwaitPb = true;
+            g_finishAwaitTimer = 0.0f;
+            g_finishRaceTimeMs = Game::GetRaceTime();
+        }
+
+        if (rs == 2 && g_finishAwaitPb) {
+            g_finishAwaitTimer += dt;
+            // On a first finish, TMNF may commit Game::GetBestTime() a few frames after
+            // raceState switches to 2; wait briefly for curPb > 0, or fall back to finish time.
+            int effectivePb = curPb;
+            if (effectivePb <= 0 && g_finishAwaitTimer >= 0.35f && g_finishRaceTimeMs > 0) {
+                effectivePb = g_finishRaceTimeMs;
+            }
+            if (effectivePb > 0) {
+                g_finishAwaitPb = false;
+                bool isInvalid = Game::IsRunInvalidForFinish();
+                bool isNewPb = (g_prevPbForUpload <= 0 || effectivePb < g_prevPbForUpload);
+                if (!isInvalid && isNewPb) {
+                    g_prevPbForUpload = effectivePb;
+                    bool bridgeUp = Net::BridgeIsConnected();
+                    if (g_autoUploadPb && g_trackId > 0 && bridgeUp && effectivePb != g_lastUploadedPbMs) {
+                        // Snapshot job details so auto-upload still succeeds if the player exits the map
+                        // right after finishing, and retry until TMNF flushes Autosaves/.Replay.gbx to disk.
+                        g_pendingUploadActive = true;
+                        g_pendingUploadTrackId = g_trackId;
+                        g_pendingUploadUid = g_curMapUid;
+                        g_pendingUploadMapName = g_curMapName;
+                        g_pendingUploadPbMs = effectivePb;
+                        g_pendingUploadElapsed = 0.0f;
+                        g_pendingUploadLeftFinish = false;
+                        g_pendingUploadPostLeaveTimer = 0.0f;
+                        g_pendingUploadRetryTimer = 0.0f;
+                        print("New PB (" + effectivePb + "ms) on TMX #" + g_trackId + "; waiting for autosave to flush...");
+                    } else if (g_autoUploadPb) {
+                        print("Skipped auto-upload for PB " + effectivePb + "ms (trackId=" + g_trackId + ", bridgeConnected=" + (bridgeUp ? 1 : 0) + ", lastUploaded=" + g_lastUploadedPbMs + ")");
+                    }
                 }
+            } else if (g_finishAwaitTimer >= 1.5f) {
+                g_finishAwaitPb = false;
             }
         }
     }
-    if (g_pendingAutoUploadTimer > 0.0f) {
-        g_pendingAutoUploadTimer -= dt;
-        if (g_pendingAutoUploadTimer <= 0.0f) {
-            int targetPb = g_pendingAutoUploadPbMs;
-            g_pendingAutoUploadPbMs = 0;
-            if (g_autoUploadPb && g_trackId > 0 && g_curMapUid != "" && Net::BridgeIsConnected() && !Net::BridgeHasActiveJob()) {
-                int jobId = Net::BridgeQueueUpload(g_trackId, g_curMapUid, g_curMapName);
-                if (jobId > 0) {
-                    g_lastUploadedPbMs = targetPb;
+    if (g_pendingUploadActive) {
+        g_pendingUploadElapsed += dt;
+        bool leftFinish = (!Game::IsInRace() || Game::GetRaceState() != 2 || g_curMapUid != g_pendingUploadUid);
+        if (leftFinish) {
+            g_pendingUploadLeftFinish = true;
+            g_pendingUploadPostLeaveTimer += dt;
+        }
+        bool readyToTry = (g_pendingUploadLeftFinish && g_pendingUploadPostLeaveTimer >= 0.8f) ||
+                          (g_pendingUploadElapsed >= 4.0f);
+        if (readyToTry) {
+            g_pendingUploadRetryTimer -= dt;
+            if (g_pendingUploadRetryTimer <= 0.0f) {
+                g_pendingUploadRetryTimer = 1.5f;
+                if (g_autoUploadPb && g_pendingUploadTrackId > 0 && g_pendingUploadUid != "" &&
+                    Net::BridgeIsConnected() && !Net::BridgeHasActiveJob()) {
+                    string replayPath = Net::BridgeFindReplayPath(g_pendingUploadUid);
+                    if (replayPath != "") {
+                        int jobId = Net::BridgeQueueUpload(g_pendingUploadTrackId, g_pendingUploadUid, g_pendingUploadMapName);
+                        if (jobId > 0) {
+                            if (g_pendingUploadUid == g_curMapUid) {
+                                g_lastUploadedPbMs = g_pendingUploadPbMs;
+                            }
+                            g_statusText = Net::BridgeGetLastMessage();
+                            g_pendingUploadActive = false;
+                        }
+                    }
                 }
-                g_statusText = Net::BridgeGetLastMessage();
             }
+        }
+        if (g_pendingUploadActive && g_pendingUploadElapsed >= 25.0f) {
+            print("Auto-upload timed out waiting for .Replay.gbx for " + g_pendingUploadMapName + " (TMX #" + g_pendingUploadTrackId + ").");
+            g_pendingUploadActive = false;
         }
     }
 }
